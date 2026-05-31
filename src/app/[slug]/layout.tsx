@@ -19,13 +19,15 @@ export default async function MerchantLayout({
   if (!merchant) notFound();
 
   return (
-    <div className="min-h-dvh w-full bg-neutral-100 md:flex md:items-center md:justify-center md:py-8">
+    <div className="min-h-dvh w-full bg-[var(--surface-2)] md:flex md:items-center md:justify-center md:py-10">
       <MerchantTheme merchant={merchant} />
       <div
         data-merchant={merchant.slug}
-        className="flex flex-col min-h-dvh w-full max-w-[430px] bg-[var(--bg)] md:min-h-[844px] md:max-h-[844px] md:rounded-[36px] md:shadow-[0_25px_80px_-20px_rgba(0,0,0,0.25)] md:overflow-hidden"
+        className="grain flex flex-col min-h-dvh w-full max-w-[430px] bg-[var(--bg)] md:min-h-[860px] md:max-h-[860px] md:rounded-[40px] md:shadow-[0_40px_80px_-30px_rgba(26,24,20,0.35),0_8px_24px_-12px_rgba(26,24,20,0.2)] md:overflow-hidden md:ring-1 md:ring-black/[0.04]"
       >
-        <main className="flex-1 flex flex-col overflow-y-auto pb-2">{children}</main>
+        <main className="flex-1 flex flex-col overflow-y-auto pb-2 relative z-10">
+          {children}
+        </main>
         <BottomNav slug={merchant.slug} />
       </div>
     </div>
