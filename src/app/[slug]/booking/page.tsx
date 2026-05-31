@@ -17,11 +17,18 @@ export default async function BookingPage({
 
   return (
     <>
-      <TopBar title="Book appointment" />
-      <div className="px-5 pt-2 pb-6 flex flex-col gap-4">
-        <p className="text-sm text-[var(--text-muted)] leading-relaxed">
-          Pick a treatment, pick a time. Confirmation arrives instantly — reminders 24h and 1h before.
-        </p>
+      <TopBar title="Book treatment" eyebrow="Appointments" />
+      <div className="px-5 pt-6 pb-8 flex flex-col gap-6">
+        <header>
+          <h2 className="font-display text-[32px] leading-[0.95] tracking-[-0.03em] mb-2">
+            Choose your
+            <br />
+            <span className="italic text-[var(--text-muted)]">moment.</span>
+          </h2>
+          <p className="text-[14px] text-[var(--text-soft)] leading-relaxed max-w-[88%]">
+            Pick a treatment, pick a time. Instant confirmation, reminders 24h and 1h before.
+          </p>
+        </header>
         <BookingEmbed
           embedUrl={merchant.booking.embedUrl}
           provider={merchant.booking.provider}

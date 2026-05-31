@@ -15,26 +15,27 @@ export default async function EducationPostPage({
 
   return (
     <>
-      <TopBar back={`/${merchant.slug}/education`} />
-      <article className="flex flex-col gap-5 pb-8">
+      <TopBar back={`/${merchant.slug}/education`} eyebrow="Journal" />
+      <article className="flex flex-col gap-6 pb-10">
         <div
-          className="mx-5 rounded-3xl aspect-[16/10] flex items-center justify-center text-5xl"
+          className="mx-5 mt-2 rounded-[28px] aspect-[16/10] flex items-end p-6"
           style={{
-            background: `linear-gradient(135deg, ${merchant.branding.brandColor}20, ${merchant.branding.brandColor}40)`,
+            background: `linear-gradient(135deg, ${merchant.branding.brandColor}25 0%, ${merchant.branding.brandColor}55 100%)`,
           }}
         >
-          ✎
-        </div>
-        <div className="px-5">
-          <p className="text-xs uppercase tracking-wider text-[var(--text-muted)] mb-2">
+          <span className="label text-[var(--text)] opacity-60">
             {new Date(post.publishedAt).toLocaleDateString("en-AU", {
               day: "numeric",
               month: "long",
               year: "numeric",
             })}
-          </p>
-          <h1 className="text-2xl font-semibold tracking-tight leading-tight mb-4">{post.title}</h1>
-          <div className="prose prose-sm max-w-none text-[var(--text)] leading-relaxed whitespace-pre-line">
+          </span>
+        </div>
+        <div className="px-6">
+          <h1 className="font-display text-[36px] leading-[0.98] tracking-[-0.03em] mb-5">
+            {post.title}
+          </h1>
+          <div className="prose prose-sm max-w-none text-[15px] text-[var(--text-soft)] leading-[1.7] whitespace-pre-line">
             {post.body}
           </div>
         </div>

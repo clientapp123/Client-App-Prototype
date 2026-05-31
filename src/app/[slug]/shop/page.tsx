@@ -13,19 +13,30 @@ export default async function ShopPage({ params }: { params: Promise<{ slug: str
 
   return (
     <>
-      <TopBar title="Shop" />
-      <div className="px-5 pt-2 pb-6 flex flex-col gap-6">
-        <div className="flex gap-2 overflow-x-auto -mx-5 px-5 pb-1">
+      <TopBar title="Shop" eyebrow="All treatments" />
+      <div className="px-5 pt-6 pb-8 flex flex-col gap-6">
+        <header>
+          <h2 className="font-display text-[32px] leading-[0.95] tracking-[-0.03em] mb-2">
+            Treatments,
+            <br />
+            <span className="italic text-[var(--text-muted)]">curated.</span>
+          </h2>
+          <p className="text-[14px] text-[var(--text-soft)] leading-relaxed max-w-[88%]">
+            Every treatment delivered by qualified medical professionals.
+          </p>
+        </header>
+
+        <div className="flex gap-2 overflow-x-auto -mx-5 px-5 pb-1 no-scrollbar">
           <button
-            className="px-4 h-9 rounded-full text-sm font-medium whitespace-nowrap text-[var(--brand-fg)]"
+            className="px-4 h-9 rounded-full text-[12px] font-semibold whitespace-nowrap text-[var(--brand-fg)] tracking-tight"
             style={{ background: merchant.branding.brandColor }}
           >
-            All
+            All ({merchant.products.length})
           </button>
           {categories.map((c) => (
             <button
               key={c}
-              className="px-4 h-9 rounded-full bg-white border border-[var(--border)] text-sm font-medium whitespace-nowrap text-[var(--text)]"
+              className="px-4 h-9 rounded-full bg-[var(--surface)] border border-[var(--border)] text-[12px] font-semibold whitespace-nowrap text-[var(--text-soft)] tracking-tight"
             >
               {c}
             </button>
@@ -33,24 +44,34 @@ export default async function ShopPage({ params }: { params: Promise<{ slug: str
         </div>
 
         <div className="grid grid-cols-2 gap-3">
-          {merchant.products.map((p) => (
+          {merchant.products.map((p, i) => (
             <Link
               key={p.id}
               href={`/${merchant.slug}/shop/${p.id}`}
-              className="rounded-2xl bg-white border border-[var(--border)] overflow-hidden flex flex-col active:scale-[0.98] transition"
+              className="group rounded-2xl bg-[var(--surface)] border border-[var(--border)] overflow-hidden flex flex-col active:scale-[0.98] transition"
             >
               <div
-                className="aspect-[4/3] flex items-center justify-center text-3xl"
+                className="aspect-square relative overflow-hidden"
                 style={{
-                  background: `linear-gradient(135deg, ${merchant.branding.brandColor}15, ${merchant.branding.brandColor}30)`,
+                  background: `linear-gradient(${135 + i * 12}deg, ${merchant.branding.brandColor}1a 0%, ${merchant.branding.brandColor}3a 100%)`,
                 }}
               >
-                ✦
+                <span className="absolute bottom-2.5 left-3 label text-[var(--text)] opacity-55">
+                  {p.category}
+                </span>
               </div>
-              <div className="p-3 flex flex-col gap-0.5">
-                <p className="text-[10px] uppercase tracking-wider text-[var(--text-muted)]">{p.category}</p>
-                <p className="text-sm font-medium leading-tight">{p.name}</p>
-                <p className="text-sm font-semibold mt-1">{formatCurrency(p.price, merchant.business.currency)}</p>
+              <div className="p-3.5 flex flex-col gap-1.5">
+                <p className="text-[13.5px] font-semibold leading-tight tracking-tight line-clamp-2">
+                  {p.name}
+                </p>
+                <p className="font-figures text-[19px] leading-none">
+                  {formatCurrency(p.price, merchant.business.currency)}
+                  {p.durationMinutes ? (
+                    <span className="text-[var(--text-muted)] text-[11px] font-sans font-normal ml-1.5 tracking-normal">
+                      · {p.durationMinutes}min
+                    </span>
+                  ) : null}
+                </p>
               </div>
             </Link>
           ))}
