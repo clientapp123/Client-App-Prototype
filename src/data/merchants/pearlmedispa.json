@@ -1,0 +1,202 @@
+{
+  "slug": "pearlmedispa",
+  "name": "Pearl Medispa",
+  "tagline": "Doctor-led skin + cosmetic care, Brisbane",
+  "about": "Pearl Medispa is a doctor-led cosmetic, laser, and skin clinic in Brisbane delivering personalized, results-driven facial enhancement and skin rejuvenation since 2006.",
+  "branding": {
+    "appIcon": "/merchants/pearlmedispa/icon.png",
+    "logo": "/merchants/pearlmedispa/logo.svg",
+    "brandColor": "#7B5B47",
+    "greetingTextColor": "#1A1A1A",
+    "font": "var(--font-geist-sans)",
+    "cashName": "Pearl Cash",
+    "bannerImage": "/merchants/pearlmedispa/banner.jpg"
+  },
+  "business": {
+    "timezone": "Australia/Brisbane",
+    "currency": "AUD",
+    "country": "Australia",
+    "address": "22 Homeland Crescent, Brisbane QLD 4500",
+    "postalCode": "4500",
+    "phone": "+61 433 933 742",
+    "openingHours": "Mon–Fri 9am–6pm · Sat 9am–2pm",
+    "googleReviewUrl": "https://g.page/r/pearlmedispa/review"
+  },
+  "booking": {
+    "embedUrl": "",
+    "provider": "native"
+  },
+  "payments": {
+    "stripePublishableKey": "pk_test_TYooMQauvdEDq54NiTphI7jx"
+  },
+  "products": [
+    {
+      "id": "p-botox",
+      "name": "Anti-Wrinkle Injections",
+      "category": "Injectables",
+      "description": "Doctor-administered anti-wrinkle treatment for forehead, frown lines, crow's feet. Natural, smooth results.",
+      "price": 12,
+      "image": "/products/botox.jpg",
+      "durationMinutes": 30
+    },
+    {
+      "id": "p-filler",
+      "name": "Dermal Filler — Lips",
+      "category": "Injectables",
+      "description": "0.5ml or 1ml premium hyaluronic acid filler for natural-looking lip enhancement.",
+      "price": 550,
+      "image": "/products/filler.jpg",
+      "durationMinutes": 45
+    },
+    {
+      "id": "p-skinneedling",
+      "name": "Medical Skin Needling",
+      "category": "Skin",
+      "description": "Collagen induction therapy for scarring, texture, and tone. Includes LED therapy.",
+      "price": 350,
+      "image": "/products/needling.jpg",
+      "durationMinutes": 60
+    },
+    {
+      "id": "p-hydrafacial",
+      "name": "HydraFacial",
+      "category": "Skin",
+      "description": "Deep cleanse, exfoliation, and hydration in one signature treatment.",
+      "price": 220,
+      "image": "/products/hydrafacial.jpg",
+      "durationMinutes": 45
+    },
+    {
+      "id": "p-laser",
+      "name": "Laser Hair Removal — Underarm",
+      "category": "Laser",
+      "description": "Medical-grade laser hair removal. Course of 6 recommended.",
+      "price": 95,
+      "image": "/products/laser.jpg",
+      "durationMinutes": 20
+    },
+    {
+      "id": "p-peel",
+      "name": "Chemical Peel — Glow",
+      "category": "Skin",
+      "description": "Light-medium depth peel for brightening, pigmentation, and texture.",
+      "price": 180,
+      "image": "/products/peel.jpg",
+      "durationMinutes": 45
+    }
+  ],
+  "memberships": [
+    {
+      "id": "m-radiance",
+      "name": "Radiance",
+      "tagline": "Monthly facial + 10% off everything",
+      "price": 149,
+      "cadence": "month",
+      "perks": [
+        "1 signature HydraFacial monthly",
+        "10% off all treatments & injectables",
+        "Priority booking",
+        "Birthday gift"
+      ]
+    },
+    {
+      "id": "m-glow",
+      "name": "Glow",
+      "tagline": "Our most popular plan",
+      "price": 249,
+      "cadence": "month",
+      "highlight": true,
+      "perks": [
+        "1 HydraFacial + 1 LED therapy monthly",
+        "15% off all treatments & injectables",
+        "1 free skin consultation per quarter",
+        "Priority booking + lounge access",
+        "Birthday gift"
+      ]
+    },
+    {
+      "id": "m-elite",
+      "name": "Elite",
+      "tagline": "The full experience",
+      "price": 449,
+      "cadence": "month",
+      "perks": [
+        "All Glow benefits",
+        "2x anti-wrinkle areas per quarter",
+        "20% off injectables",
+        "VIP-only events",
+        "Free product of the month"
+      ]
+    }
+  ],
+  "rewards": {
+    "earnRate": 0.1,
+    "description": "Earn 10% back in Pearl Cash on every purchase. Use it like real money on your next treatment.",
+    "redemptionRules": [
+      "Pearl Cash can be used on any treatment over $50",
+      "Cash balance must not exceed 100% of order value",
+      "Never expires while you're an active client"
+    ],
+    "tiers": [
+      { "name": "Bronze", "threshold": 0, "perks": ["10% cash back", "Birthday gift"] },
+      { "name": "Silver", "threshold": 1000, "perks": ["12% cash back", "Priority booking"] },
+      { "name": "Gold", "threshold": 2500, "perks": ["15% cash back", "Free product monthly"] },
+      { "name": "Platinum", "threshold": 5000, "perks": ["20% cash back", "VIP events"] }
+    ]
+  },
+  "offers": [
+    {
+      "id": "o-spring",
+      "title": "Spring Skin Refresh",
+      "subtitle": "Bundle: HydraFacial + LED for $249 (save $90)",
+      "image": "/offers/spring.jpg",
+      "expiresAt": "2026-06-30",
+      "ctaLabel": "Claim offer",
+      "ctaHref": "/pearlmedispa/booking?offer=o-spring"
+    },
+    {
+      "id": "o-refer",
+      "title": "Refer a friend",
+      "subtitle": "Give them $50, get $50 in Pearl Cash",
+      "image": "/offers/refer.jpg",
+      "expiresAt": "2026-12-31",
+      "ctaLabel": "Refer now",
+      "ctaHref": "/pearlmedispa/account?ref=share"
+    },
+    {
+      "id": "o-glow",
+      "title": "Glow Membership — first month half-price",
+      "subtitle": "Try our most popular plan for $124 (was $249)",
+      "image": "/offers/glow.jpg",
+      "expiresAt": "2026-07-15",
+      "ctaLabel": "Start trial",
+      "ctaHref": "/pearlmedispa/memberships#m-glow"
+    }
+  ],
+  "education": [
+    {
+      "id": "e-about",
+      "title": "About Pearl Medispa",
+      "excerpt": "Doctor-led cosmetic, laser, and skin clinic in Brisbane delivering personalised, results-driven care since 2006.",
+      "body": "Pearl Medispa was founded with one principle: cosmetic medicine should be safe, evidence-based, and delivered by qualified medical professionals. Our team combines experienced doctors and registered nurses with the latest medical-grade technology to create natural, refined results tailored to each client.\n\nWe don't believe in 'one-size-fits-all' treatments. Every plan starts with a thorough consultation, an honest conversation about your goals, and a treatment strategy designed around your face, your skin, and your lifestyle.",
+      "image": "/education/about.jpg",
+      "publishedAt": "2026-01-15"
+    },
+    {
+      "id": "e-aftercare",
+      "title": "Anti-Wrinkle Aftercare: The First 24 Hours",
+      "excerpt": "What to do (and not do) in the first day after your anti-wrinkle treatment to get the best results.",
+      "body": "Anti-wrinkle injections start working within 2-3 days and reach full effect at 14 days. The first 24 hours matter most for settlement.\n\n**Do:**\n- Stay upright for 4 hours\n- Make natural facial expressions (frown, smile, raise eyebrows) for 1 hour\n- Drink plenty of water\n\n**Avoid:**\n- Lying down, exercise, or heat (saunas, hot showers)\n- Rubbing or massaging the treated area\n- Alcohol for 24 hours\n- Make-up application for 4 hours",
+      "image": "/education/aftercare.jpg",
+      "publishedAt": "2026-03-22"
+    },
+    {
+      "id": "e-booking",
+      "title": "Book Your Appointment Today",
+      "excerpt": "Ready for professional, personalised skin and cosmetic care? Book online for convenient appointments and quick confirmations.",
+      "body": "Booking with us takes 30 seconds. Pick your treatment, pick your time, and we'll see you soon.\n\nNew client? Start with a complimentary 15-minute skin consultation — we'll map out a treatment plan tailored to your skin and your goals before you commit to anything.",
+      "image": "/education/booking.jpg",
+      "publishedAt": "2026-05-01"
+    }
+  ]
+}

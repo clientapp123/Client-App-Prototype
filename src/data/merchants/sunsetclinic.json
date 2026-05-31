@@ -1,0 +1,150 @@
+{
+  "slug": "sunsetclinic",
+  "name": "Sunset Aesthetic Clinic",
+  "tagline": "Modern aesthetics on the Gold Coast",
+  "about": "Sunset Aesthetic Clinic is a contemporary cosmetic and wellness practice serving the Gold Coast since 2018. Our team specialises in injectables, advanced skin treatments, and bespoke beauty plans.",
+  "branding": {
+    "appIcon": "/merchants/sunsetclinic/icon.png",
+    "logo": "/merchants/sunsetclinic/logo.svg",
+    "brandColor": "#E26D5C",
+    "greetingTextColor": "#231F1C",
+    "font": "var(--font-geist-sans)",
+    "cashName": "Sunset Credits",
+    "bannerImage": "/merchants/sunsetclinic/banner.jpg"
+  },
+  "business": {
+    "timezone": "Australia/Brisbane",
+    "currency": "AUD",
+    "country": "Australia",
+    "address": "Level 2, 88 Marine Parade, Coolangatta QLD 4225",
+    "postalCode": "4225",
+    "phone": "+61 7 5536 1100",
+    "openingHours": "Tue–Sat 10am–7pm",
+    "googleReviewUrl": "https://g.page/r/sunsetclinic/review"
+  },
+  "booking": {
+    "embedUrl": "",
+    "provider": "native"
+  },
+  "payments": {
+    "stripePublishableKey": "pk_test_TYooMQauvdEDq54NiTphI7jx"
+  },
+  "products": [
+    {
+      "id": "p-lipinfusion",
+      "name": "Lip Infusion",
+      "category": "Injectables",
+      "description": "0.5ml soft-touch lip filler. Subtle volume, defined border.",
+      "price": 420,
+      "image": "/products/lipinfusion.jpg",
+      "durationMinutes": 30
+    },
+    {
+      "id": "p-jawline",
+      "name": "Jawline Sculpt",
+      "category": "Injectables",
+      "description": "Filler-based jawline definition for a sharper, balanced profile.",
+      "price": 890,
+      "image": "/products/jawline.jpg",
+      "durationMinutes": 45
+    },
+    {
+      "id": "p-bbglow",
+      "name": "BB Glow Facial",
+      "category": "Skin",
+      "description": "Semi-permanent foundation effect. Even tone for 8–12 weeks.",
+      "price": 280,
+      "image": "/products/bbglow.jpg",
+      "durationMinutes": 75
+    },
+    {
+      "id": "p-microdermo",
+      "name": "Microdermabrasion + Mask",
+      "category": "Skin",
+      "description": "Exfoliating resurfacing treatment with a calming clay mask finish.",
+      "price": 140,
+      "image": "/products/microdermo.jpg",
+      "durationMinutes": 45
+    }
+  ],
+  "memberships": [
+    {
+      "id": "m-glow",
+      "name": "Glow Club",
+      "tagline": "Monthly facial + perks",
+      "price": 120,
+      "cadence": "month",
+      "perks": [
+        "1 signature facial monthly",
+        "10% off treatments",
+        "Birthday gift"
+      ]
+    },
+    {
+      "id": "m-vip",
+      "name": "VIP",
+      "tagline": "Our most popular tier",
+      "price": 220,
+      "cadence": "month",
+      "highlight": true,
+      "perks": [
+        "1 facial + 1 LED therapy monthly",
+        "15% off treatments + injectables",
+        "Priority booking",
+        "Quarterly consultation"
+      ]
+    }
+  ],
+  "rewards": {
+    "earnRate": 0.08,
+    "description": "Earn 8% back in Sunset Credits with every visit. Stack them, save them, spend them on anything.",
+    "redemptionRules": [
+      "Credits apply to treatments over $50",
+      "Balance can cover up to 100% of order value",
+      "No expiry while you're active"
+    ],
+    "tiers": [
+      { "name": "Dawn", "threshold": 0, "perks": ["8% credits", "Welcome gift"] },
+      { "name": "Noon", "threshold": 1500, "perks": ["10% credits", "Priority booking"] },
+      { "name": "Sunset", "threshold": 4000, "perks": ["15% credits", "Free monthly add-on"] }
+    ]
+  },
+  "offers": [
+    {
+      "id": "o-firstvisit",
+      "title": "First-Visit Bundle",
+      "subtitle": "Consultation + facial + LED for $129 (save $90)",
+      "image": "/offers/firstvisit.jpg",
+      "expiresAt": "2026-07-31",
+      "ctaLabel": "Book bundle",
+      "ctaHref": "/sunsetclinic/booking?offer=o-firstvisit"
+    },
+    {
+      "id": "o-jaw",
+      "title": "Jawline Sculpt — 15% off",
+      "subtitle": "Save $134 on your first jawline treatment",
+      "image": "/offers/jaw.jpg",
+      "expiresAt": "2026-06-20",
+      "ctaLabel": "Claim",
+      "ctaHref": "/sunsetclinic/booking?offer=o-jaw"
+    }
+  ],
+  "education": [
+    {
+      "id": "e-about",
+      "title": "Welcome to Sunset",
+      "excerpt": "Contemporary aesthetic medicine on the Gold Coast.",
+      "body": "Sunset Aesthetic Clinic opened in 2018 with a single goal: deliver the world's best aesthetic treatments in a beachside studio that feels like a retreat. Our team blends medical precision with a relaxed, considered approach.",
+      "image": "/education/sunset-about.jpg",
+      "publishedAt": "2026-02-01"
+    },
+    {
+      "id": "e-prepare",
+      "title": "How to Prepare for Your First Visit",
+      "excerpt": "Five small things to do in the 48 hours before your appointment.",
+      "body": "Arrive 10 minutes early. Skip alcohol the day before. Bring photos of looks you love (and looks you don't). Wear minimal make-up. Bring a friend if it helps you relax — we love them too.",
+      "image": "/education/prepare.jpg",
+      "publishedAt": "2026-04-10"
+    }
+  ]
+}

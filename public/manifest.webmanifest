@@ -1,0 +1,18 @@
+{
+  "name": "Clinic App",
+  "short_name": "Clinic",
+  "description": "Your clinic, in your pocket",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fafaf9",
+  "theme_color": "#ffffff",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
