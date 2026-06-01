@@ -56,7 +56,16 @@ export default async function ShopPage({ params }: { params: Promise<{ slug: str
                   background: `linear-gradient(${135 + i * 12}deg, ${merchant.branding.brandColor}1a 0%, ${merchant.branding.brandColor}3a 100%)`,
                 }}
               >
-                <span className="absolute bottom-2.5 left-3 label text-[var(--text)] opacity-55">
+                {p.image ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={p.image}
+                    alt={p.name}
+                    className="absolute inset-0 w-full h-full object-cover"
+                    loading="lazy"
+                  />
+                ) : null}
+                <span className="absolute bottom-2.5 left-3 label text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]">
                   {p.category}
                 </span>
               </div>

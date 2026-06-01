@@ -31,17 +31,27 @@ export default async function ProductPage({
             background: `linear-gradient(160deg, ${merchant.branding.brandColor}25 0%, ${merchant.branding.brandColor}55 100%)`,
           }}
         >
-          <div
-            className="absolute inset-0 opacity-20"
-            style={{
-              background: `radial-gradient(70% 50% at 30% 0%, white, transparent 70%)`,
-            }}
-          />
-          <span className="absolute bottom-5 left-5 label opacity-60">
+          {product.image ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={product.image}
+              alt={product.name}
+              className="absolute inset-0 w-full h-full object-cover"
+              loading="eager"
+            />
+          ) : (
+            <div
+              className="absolute inset-0 opacity-20"
+              style={{
+                background: `radial-gradient(70% 50% at 30% 0%, white, transparent 70%)`,
+              }}
+            />
+          )}
+          <span className="absolute bottom-5 left-5 label text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]">
             {product.category}
           </span>
           {product.durationMinutes ? (
-            <span className="absolute bottom-5 right-5 inline-flex items-center gap-1 label opacity-60">
+            <span className="absolute bottom-5 right-5 inline-flex items-center gap-1 label text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]">
               <Clock className="size-3" /> {product.durationMinutes} min
             </span>
           ) : null}

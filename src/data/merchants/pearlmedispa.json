@@ -29,62 +29,7 @@
   "payments": {
     "stripePublishableKey": "pk_test_TYooMQauvdEDq54NiTphI7jx"
   },
-  "products": [
-    {
-      "id": "p-botox",
-      "name": "Anti-Wrinkle Injections",
-      "category": "Injectables",
-      "description": "Doctor-administered anti-wrinkle treatment for forehead, frown lines, crow's feet. Natural, smooth results.",
-      "price": 12,
-      "image": "/products/botox.jpg",
-      "durationMinutes": 30
-    },
-    {
-      "id": "p-filler",
-      "name": "Dermal Filler \u2014 Lips",
-      "category": "Injectables",
-      "description": "0.5ml or 1ml premium hyaluronic acid filler for natural-looking lip enhancement.",
-      "price": 550,
-      "image": "/products/filler.jpg",
-      "durationMinutes": 45
-    },
-    {
-      "id": "p-skinneedling",
-      "name": "Medical Skin Needling",
-      "category": "Skin",
-      "description": "Collagen induction therapy for scarring, texture, and tone. Includes LED therapy.",
-      "price": 350,
-      "image": "/products/needling.jpg",
-      "durationMinutes": 60
-    },
-    {
-      "id": "p-hydrafacial",
-      "name": "HydraFacial",
-      "category": "Skin",
-      "description": "Deep cleanse, exfoliation, and hydration in one signature treatment.",
-      "price": 220,
-      "image": "/products/hydrafacial.jpg",
-      "durationMinutes": 45
-    },
-    {
-      "id": "p-laser",
-      "name": "Laser Hair Removal \u2014 Underarm",
-      "category": "Laser",
-      "description": "Medical-grade laser hair removal. Course of 6 recommended.",
-      "price": 95,
-      "image": "/products/laser.jpg",
-      "durationMinutes": 20
-    },
-    {
-      "id": "p-peel",
-      "name": "Chemical Peel \u2014 Glow",
-      "category": "Skin",
-      "description": "Light-medium depth peel for brightening, pigmentation, and texture.",
-      "price": 180,
-      "image": "/products/peel.jpg",
-      "durationMinutes": 45
-    }
-  ],
+  "products": [],
   "memberships": [
     {
       "id": "m-radiance",
