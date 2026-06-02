@@ -80,7 +80,8 @@ export function getPublicProductView(product: CatalogProduct, isEligible: boolea
     displayName: isEligible ? product.name : product.publicDisplayName,
     description: isEligible
       ? product.description
-      : "Book a consultation with our medical team to discuss this treatment.",
+      : product.publicDescription ??
+        "Book a consultation with our medical team to discuss this treatment.",
     showPrice: isEligible,
     showImage: isEligible,
     showResults: isEligible,

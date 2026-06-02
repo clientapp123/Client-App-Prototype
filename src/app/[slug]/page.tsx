@@ -1,427 +1,595 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowUpRight, CalendarDays, Lock, Sparkles, Stethoscope, UserRound } from "lucide-react";
+import {
+  ArrowUpRight,
+  Clock,
+  Gift,
+  Lock,
+  MapPin,
+  Phone,
+  Stethoscope,
+} from "lucide-react";
 import { getMerchant } from "@/data/merchants";
-import { formatCurrency } from "@/lib/utils";
+import { formatCurrency, genericiseTgaCopy } from "@/lib/utils";
 import { getCurrentClient } from "@/lib/auth";
-import { getPublicProductView, isEligibleForProduct, lowestPriceAud } from "@/lib/catalog";
-import type { CatalogProduct } from "@/lib/types";
+import {
+  getPublicProductView,
+  isEligibleForProduct,
+  lowestPriceAud,
+} from "@/lib/catalog";
+import { BirthdayGift } from "@/components/patient/BirthdayGift";
+import { CartBadge } from "@/components/patient/Cart";
+import type {
+  CatalogProduct,
+  CatalogReward,
+  Client,
+  Merchant,
+} from "@/lib/types";
 
-export default async function MerchantHome({ params }: { params: Promise<{ slug: string }> }) {
+// ── Unsplash photos (clinic + treatment imagery) ───────────────────────────
+const HERO_PHOTO =
+  "https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1200&q=80&auto=format&fit=crop";
+const KLARNA_PINK = "#FFA8CD";
+const MAP_EMBED_SRC =
+  "https://www.openstreetmap.org/export/embed.html?bbox=152.987%2C-27.265%2C153.027%2C-27.245&layer=mapnik&marker=-27.255%2C153.007";
+
+export default async function MerchantHome({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   const { slug } = await params;
   const merchant = getMerchant(slug);
   if (!merchant) notFound();
 
   const client = await getCurrentClient(slug);
-
-  const featuredOffer = merchant.offers[0];
-  const featuredMembership =
-    merchant.memberships.find((m) => m.highlight) ?? merchant.memberships[0];
-  const catalog: CatalogProduct[] = merchant.catalogProducts ?? [];
-  const popular = catalog.slice(0, 4);
-  const greeting = greetingFor(new Date());
-
-  const firstName = client?.name?.split(" ")[0] ?? "Welcome";
-  const initial = client?.name?.trim()?.[0]?.toUpperCase() ?? null;
+  const firstName = client?.name?.split(" ")[0] ?? null;
   const cashValue = client
     ? formatCurrency(client.cashBalanceCents / 100, merchant.business.currency)
-    : "—";
-  const tierValue = client?.tier ?? "—";
-  const visitsValue = client ? String(client.visitsCount) : "—";
-  const cashCta = client
-    ? `${cashValue} to spend`
-    : "Sign in to view your balance";
+    : null;
+
+  const catalog: CatalogProduct[] = merchant.catalogProducts ?? [];
+
+  // Recently-viewed (demo): pick a TGA-safe, image-able subset
+  const recentlyViewedIds = [
+    "hydrafacial",
+    "coolsculpting",
+    "emsculpt-neo",
+    "alma-harmony",
+  ];
+  const recentlyViewed = recentlyViewedIds
+    .map((id) => catalog.find((p) => p.id === id))
+    .filter((p): p is CatalogProduct => Boolean(p));
+
+  const rewards: CatalogReward[] = merchant.catalogRewards ?? [];
+
+  const pointsBalance = client?.pointsBalance ?? 0;
+  const hasUnlockedReward = rewards.some(
+    (r) => pointsBalance >= r.unlocksAtPoints
+  );
+
+  // Birthday gift mechanic — for demo, flag only the sety-demo client
+  const showBirthday = client?.id === "sety-demo";
 
   return (
     <div className="flex flex-col">
-      {/* HERO — editorial brand envelope */}
-      <section
-        className="relative pt-14 pb-12 px-6 safe-top text-[var(--brand-fg)] overflow-hidden"
-        style={{
-          background: `linear-gradient(160deg, ${merchant.branding.brandColor} 0%, ${merchant.branding.brandColor}E0 60%, ${merchant.branding.brandColor}F0 100%)`,
-        }}
-      >
-        <div
-          className="absolute inset-0 opacity-25 pointer-events-none"
-          style={{
-            background: `radial-gradient(60% 50% at 100% 0%, rgba(255,255,255,0.7), transparent 70%)`,
-          }}
-        />
-        <div
-          className="absolute inset-0 opacity-30 pointer-events-none mix-blend-overlay"
-          style={{
-            background: `radial-gradient(40% 30% at 0% 100%, #000, transparent 70%)`,
-          }}
-        />
+      {/* ── 1. HERO ─────────────────────────────────────────────── */}
+      <Hero
+        merchant={merchant}
+        firstName={firstName}
+        cashValue={cashValue}
+        hasUnlockedReward={hasUnlockedReward}
+      />
 
-        <div className="relative flex items-center justify-between mb-12">
-          <p className="text-[13px] font-medium tracking-tight opacity-90">
-            {merchant.name}
-          </p>
-          <div className="flex items-center gap-3">
-            {!client ? (
-              <Link
-                href={`/${merchant.slug}/login`}
-                className="text-[12px] font-medium tracking-tight px-3 h-8 rounded-full bg-white/15 backdrop-blur-md ring-1 ring-white/15 flex items-center"
-              >
-                Sign in
-              </Link>
-            ) : null}
-            <Link
-              href={`/${merchant.slug}/account`}
-              className="size-9 rounded-full bg-white/15 backdrop-blur-md ring-1 ring-white/15 flex items-center justify-center text-[13px] font-medium"
-              aria-label="Account"
-            >
-              {initial ?? <UserRound className="size-4" strokeWidth={1.7} />}
-            </Link>
-          </div>
-        </div>
+      {/* ── 2. BIRTHDAY GIFT ────────────────────────────────────── */}
+      {showBirthday && firstName ? (
+        <section className="px-5 mt-6">
+          <BirthdayGift
+            name={firstName}
+            cashName={merchant.branding.cashName}
+            brandColor={merchant.branding.brandColor}
+          />
+        </section>
+      ) : null}
 
-        <div className="relative">
-          <p className="label opacity-65 mb-3">{greeting}</p>
-          <h1 className="font-display text-[56px] leading-[0.95] tracking-[-0.035em] mb-3">
-            {firstName}
-            <span className="italic font-display opacity-65">.</span>
-          </h1>
-          <p className="opacity-85 leading-[1.45] text-[15px] max-w-[78%]">
-            {merchant.tagline}
-          </p>
-        </div>
-
-        <div className="relative mt-10 flex items-end gap-7">
-          <Stat label={merchant.branding.cashName} value={cashValue} />
-          <span className="w-px h-12 bg-white/25" />
-          <Stat label="Tier" value={tierValue} />
-          <span className="w-px h-12 bg-white/25" />
-          <Stat label="Visits" value={visitsValue} />
-        </div>
-      </section>
-
-      {/* QUICK ACTIONS */}
-      <section className="px-5 grid grid-cols-2 gap-2.5 -mt-6 relative z-10">
-        <QuickCard
-          href={`/${merchant.slug}/booking`}
-          icon={<CalendarDays className="size-[18px]" strokeWidth={1.6} />}
-          title="Book treatment"
-          meta="Next slot tomorrow 10am"
-          brandColor={merchant.branding.brandColor}
-        />
-        <QuickCard
-          href={client ? `/${merchant.slug}/rewards` : `/${merchant.slug}/login`}
-          icon={<Sparkles className="size-[18px]" strokeWidth={1.6} />}
-          title={merchant.branding.cashName}
-          meta={cashCta}
-          brandColor={merchant.branding.brandColor}
-        />
-      </section>
-
-      {/* FEATURED OFFER */}
-      {featuredOffer ? (
+      {/* ── 3. RECENTLY VIEWED ──────────────────────────────────── */}
+      {recentlyViewed.length > 0 ? (
         <section className="px-5 mt-9">
-          <Link
-            href={featuredOffer.ctaHref}
-            className="block rounded-[28px] overflow-hidden text-white relative active:scale-[0.995] transition"
-            style={{
-              background:
-                "linear-gradient(135deg, #1a1814 0%, #2d2823 50%, #1a1814 100%)",
-            }}
-          >
-            <div
-              className="absolute inset-0 opacity-25 mix-blend-overlay"
-              style={{
-                background: `radial-gradient(60% 60% at 100% 0%, ${merchant.branding.brandColor}, transparent)`,
-              }}
-            />
-            <div className="absolute -top-10 -right-10 size-40 rounded-full opacity-15 blur-2xl"
-              style={{ background: merchant.branding.brandColor }} />
-            <div className="relative p-7 flex flex-col gap-5">
-              <div className="flex items-start justify-between">
-                <span className="label opacity-55">Limited</span>
-                <span className="text-[11px] opacity-50 tracking-wide">
-                  Ends {formatDate(featuredOffer.expiresAt)}
-                </span>
-              </div>
-              <h2 className="font-display text-[32px] leading-[1.0] tracking-[-0.025em] max-w-[88%]">
-                {featuredOffer.title}
-              </h2>
-              <p className="text-[14px] opacity-80 leading-[1.5] max-w-[85%]">
-                {featuredOffer.subtitle}
-              </p>
-              <span className="inline-flex items-center gap-1.5 text-[13px] font-medium mt-1 tracking-tight">
-                {featuredOffer.ctaLabel}
-                <ArrowUpRight className="size-3.5" />
-              </span>
-            </div>
-          </Link>
+          <header className="flex items-end justify-between mb-4">
+            <h2 className="text-[20px] font-semibold tracking-tight">
+              Recently viewed
+            </h2>
+            <Link
+              href={`/${merchant.slug}/shop`}
+              className="text-[12px] font-medium text-[var(--text-muted)] flex items-center gap-1"
+            >
+              See all <ArrowUpRight className="size-3" />
+            </Link>
+          </header>
+          <div className="grid grid-cols-2 gap-3">
+            {recentlyViewed.map((p) => (
+              <ProductCard
+                key={p.id}
+                product={p}
+                client={client}
+                merchant={merchant}
+              />
+            ))}
+          </div>
         </section>
       ) : null}
 
-      {/* POPULAR TREATMENTS */}
-      <section className="px-5 mt-11">
-        <header className="flex items-end justify-between mb-5">
-          <div>
-            <p className="label text-[var(--text-muted)] mb-1.5">The shop</p>
-            <h2 className="font-display text-[26px] tracking-[-0.025em] leading-none">
-              Popular treatments
-            </h2>
+      {/* ── 4. REWARDS SCROLLER ─────────────────────────────────── */}
+      {rewards.length > 0 ? (
+        <section className="mt-10">
+          <header className="px-5 flex items-end justify-between mb-4">
+            <div>
+              <h2 className="text-[20px] font-semibold tracking-tight">
+                Rewards
+              </h2>
+              <p className="text-[12.5px] text-[var(--text-muted)] mt-0.5">
+                {client
+                  ? `${pointsBalance} points`
+                  : "Sign in to start earning"}
+              </p>
+            </div>
+            <Link
+              href={`/${merchant.slug}/rewards`}
+              className="text-[12px] font-medium text-[var(--text-muted)] flex items-center gap-1"
+            >
+              View all <ArrowUpRight className="size-3" />
+            </Link>
+          </header>
+          <div className="flex gap-3 overflow-x-auto px-5 pb-2 no-scrollbar">
+            {rewards.map((r) => (
+              <RewardCard
+                key={r.id}
+                reward={r}
+                merchant={merchant}
+                pointsBalance={pointsBalance}
+                client={client}
+              />
+            ))}
           </div>
-          <Link
-            href={`/${merchant.slug}/shop`}
-            className="label flex items-center gap-1 text-[var(--text-muted)] hover:text-[var(--text)] transition"
-          >
-            See all <ArrowUpRight className="size-3" />
-          </Link>
-        </header>
-        <div className="grid grid-cols-2 gap-3">
-          {popular.map((p, i) => {
-            const isEligible = isEligibleForProduct(client, p);
-            const view = getPublicProductView(p, isEligible);
-            const priceLabel = view.showPrice
-              ? formatCurrency(lowestPriceAud(p.pricing), merchant.business.currency)
-              : "Book consult";
-            return (
-              <Link
-                key={p.id}
-                href={`/${merchant.slug}/shop/${p.id}`}
-                className="group rounded-2xl bg-[var(--surface)] border border-[var(--border)] overflow-hidden flex flex-col active:scale-[0.98] transition"
-              >
-                <div
-                  className="aspect-square relative overflow-hidden"
-                  style={{
-                    background: view.showImage
-                      ? `linear-gradient(${135 + i * 15}deg, ${merchant.branding.brandColor}1a 0%, ${merchant.branding.brandColor}3a 100%)`
-                      : `linear-gradient(160deg, var(--surface), color-mix(in srgb, ${merchant.branding.brandColor} 8%, var(--surface)))`,
-                  }}
-                >
-                  {view.showImage && p.image ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={p.image}
-                      alt={view.displayName}
-                      className="absolute inset-0 w-full h-full object-cover"
-                      loading="lazy"
-                    />
-                  ) : !view.showImage ? (
-                    <>
-                      <div className="absolute inset-0 flex items-center justify-center">
-                        <Stethoscope
-                          className="size-7 opacity-60"
-                          strokeWidth={1.4}
-                          style={{ color: merchant.branding.brandColor }}
-                        />
-                      </div>
-                      <span
-                        className="absolute top-2.5 right-2.5 size-6 rounded-full bg-white/85 backdrop-blur flex items-center justify-center"
-                        style={{ color: merchant.branding.brandColor }}
-                      >
-                        <Lock className="size-3" strokeWidth={1.8} />
-                      </span>
-                      <span
-                        className="absolute bottom-2.5 left-3 label tracking-tight"
-                        style={{ color: merchant.branding.brandColor }}
-                      >
-                        Consult required
-                      </span>
-                    </>
-                  ) : null}
-                  {view.showImage ? (
-                    <span className="absolute bottom-2.5 left-3 label text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]">
-                      {p.brand}
-                    </span>
-                  ) : null}
-                </div>
-                <div className="p-3.5 flex flex-col gap-1.5">
-                  <p className="text-[13.5px] font-semibold leading-tight tracking-tight">
-                    {view.displayName}
-                  </p>
-                  <p className="font-figures text-[19px] leading-none">
-                    {priceLabel}
-                    {view.showPrice && p.durationMinutes ? (
-                      <span className="text-[var(--text-muted)] text-[11px] font-sans font-normal ml-1.5 tracking-normal">
-                        · {p.durationMinutes}min
-                      </span>
-                    ) : null}
-                  </p>
-                </div>
-              </Link>
-            );
-          })}
-        </div>
+        </section>
+      ) : null}
+
+      {/* ── 5. KLARNA STRIPE ────────────────────────────────────── */}
+      <section className="px-5 mt-10">
+        <Link
+          href={`/${merchant.slug}/financing`}
+          className="block rounded-2xl bg-[var(--surface)] border border-[var(--border)] p-4 active:scale-[0.99] transition"
+        >
+          <div className="flex items-center gap-4">
+            <span
+              className="px-3 py-1.5 rounded-md font-bold text-black text-[14px] tracking-tight shrink-0"
+              style={{ background: KLARNA_PINK }}
+            >
+              Klarna.
+            </span>
+            <div className="flex-1 min-w-0">
+              <p className="text-[14px] font-semibold leading-tight tracking-tight">
+                Treat today. Pay later. Earn rewards.
+              </p>
+              <p className="text-[11.5px] text-[var(--text-muted)] mt-1 leading-snug">
+                Make monthly payments with no late fees
+              </p>
+            </div>
+            <ArrowUpRight className="size-4 text-[var(--text-muted)] shrink-0" />
+          </div>
+        </Link>
       </section>
 
-      {/* MEMBERSHIP CENTREPIECE */}
-      {featuredMembership ? (
-        <section className="px-5 mt-12">
-          <Link
-            href={`/${merchant.slug}/memberships`}
-            className="block relative rounded-[28px] overflow-hidden border border-[var(--border)] bg-[var(--surface)] active:scale-[0.995] transition"
-          >
-            <div
-              className="absolute top-0 right-0 w-3/5 h-full opacity-[0.08] pointer-events-none"
-              style={{
-                background: `radial-gradient(circle at 100% 0%, ${merchant.branding.brandColor}, transparent 70%)`,
-              }}
-            />
-            <div className="relative p-6 flex flex-col gap-5">
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <p
-                    className="label mb-2.5"
-                    style={{ color: merchant.branding.brandColor }}
-                  >
-                    Most loved · Membership
-                  </p>
-                  <h3 className="font-display text-[34px] leading-[0.95] tracking-[-0.03em]">
-                    {featuredMembership.name}
-                  </h3>
-                  <p className="text-[14px] text-[var(--text-soft)] mt-2 max-w-[90%]">
-                    {featuredMembership.tagline}
-                  </p>
-                </div>
-                <div className="text-right shrink-0">
-                  <p className="font-figures text-[38px] leading-none">
-                    {formatCurrency(featuredMembership.price, merchant.business.currency)}
-                  </p>
-                  <p className="text-[10px] text-[var(--text-muted)] mt-1.5 label">
-                    per {featuredMembership.cadence}
-                  </p>
-                </div>
-              </div>
-              <ul className="flex flex-col gap-2.5 mt-1">
-                {featuredMembership.perks.slice(0, 3).map((perk) => (
-                  <li
-                    key={perk}
-                    className="text-[13.5px] text-[var(--text-soft)] flex items-start gap-2.5 leading-relaxed"
-                  >
-                    <span
-                      className="size-1 rounded-full mt-2 shrink-0"
-                      style={{ background: merchant.branding.brandColor }}
-                    />
-                    {perk}
-                  </li>
-                ))}
-              </ul>
-              <div className="flex items-center justify-between mt-1">
-                <span className="text-[11px] text-[var(--text-muted)] tracking-tight">
-                  {featuredMembership.perks.length} benefits
-                </span>
-                <span
-                  className="text-[13px] font-medium px-4 py-2 rounded-full text-[var(--brand-fg)] tracking-tight"
-                  style={{ background: merchant.branding.brandColor }}
-                >
-                  Become a member
-                </span>
-              </div>
-            </div>
-          </Link>
-        </section>
-      ) : null}
-
-      {/* JOURNAL */}
-      <section className="px-5 mt-12 mb-8">
-        <header className="flex items-end justify-between mb-5">
-          <div>
-            <p className="label text-[var(--text-muted)] mb-1.5">Journal</p>
-            <h2 className="font-display text-[26px] tracking-[-0.025em] leading-none">
-              From the clinic
-            </h2>
-          </div>
-          <Link
-            href={`/${merchant.slug}/education`}
-            className="label flex items-center gap-1 text-[var(--text-muted)] hover:text-[var(--text)] transition"
-          >
-            All <ArrowUpRight className="size-3" />
-          </Link>
+      {/* ── 6. EDUCATE YOURSELF ─────────────────────────────────── */}
+      <section className="px-5 mt-12">
+        <header className="mb-5">
+          <h2 className="text-[22px] font-semibold tracking-tight">
+            Educate yourself
+          </h2>
+          <p className="text-[12.5px] text-[var(--text-muted)] mt-1">
+            Honest, TGA-safe guides from our medical team
+          </p>
         </header>
-        <div className="flex flex-col gap-4">
-          {merchant.education.slice(0, 2).map((post, i) => (
-            <Link
+        <div className="flex flex-col gap-6">
+          {merchant.education.slice(0, 3).map((post) => (
+            <ArticleCard
               key={post.id}
-              href={`/${merchant.slug}/education/${post.id}`}
-              className="group block active:opacity-70 transition"
-            >
-              <article className="flex gap-4 items-start">
-                <div
-                  className="size-16 rounded-2xl shrink-0 overflow-hidden relative"
-                  style={{
-                    background: `linear-gradient(${135 + i * 30}deg, ${merchant.branding.brandColor}1a, ${merchant.branding.brandColor}3a)`,
-                  }}
-                >
-                  <span className="absolute bottom-2 left-2.5 font-figures text-base text-[var(--text)] opacity-50">
-                    {i + 1}
-                  </span>
-                </div>
-                <div className="flex-1 min-w-0 pt-1">
-                  <p className="label text-[var(--text-muted)] mb-1.5">
-                    {new Date(post.publishedAt).toLocaleDateString("en-AU", {
-                      day: "numeric",
-                      month: "short",
-                    })}
-                  </p>
-                  <h3 className="text-[15px] font-semibold leading-snug tracking-tight mb-1">
-                    {post.title}
-                  </h3>
-                  <p className="text-[12.5px] text-[var(--text-muted)] leading-relaxed line-clamp-2">
-                    {post.excerpt}
-                  </p>
-                </div>
-              </article>
-            </Link>
+              post={post}
+              slug={merchant.slug}
+              brandColor={merchant.branding.brandColor}
+            />
           ))}
         </div>
       </section>
+
+      {/* ── 7. MAP / CALL ───────────────────────────────────────── */}
+      <section className="px-5 mt-12 mb-8">
+        <div className="rounded-2xl overflow-hidden bg-[var(--surface)] border border-[var(--border)]">
+          <div className="aspect-[16/10] bg-[var(--surface-2)] relative">
+            <iframe
+              src={MAP_EMBED_SRC}
+              className="absolute inset-0 w-full h-full"
+              style={{ border: 0 }}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              title={`${merchant.name} location map`}
+            />
+          </div>
+          <div className="p-5 flex flex-col gap-3">
+            <h3
+              className="text-[20px] font-semibold tracking-tight"
+              style={{ color: merchant.branding.brandColor }}
+            >
+              {merchant.name}
+            </h3>
+            <div className="flex items-start gap-2.5 text-[13.5px] text-[var(--text-soft)] leading-relaxed">
+              <MapPin
+                className="size-4 shrink-0 mt-0.5"
+                strokeWidth={1.8}
+                style={{ color: merchant.branding.brandColor }}
+              />
+              <span>{merchant.business.address}</span>
+            </div>
+            <div className="flex items-start gap-2.5 text-[13.5px] text-[var(--text-soft)] leading-relaxed">
+              <Clock
+                className="size-4 shrink-0 mt-0.5"
+                strokeWidth={1.8}
+                style={{ color: merchant.branding.brandColor }}
+              />
+              <span>{merchant.business.openingHours}</span>
+            </div>
+            <a
+              href={`tel:${merchant.business.phone.replace(/\s+/g, "")}`}
+              className="mt-2 h-12 rounded-full flex items-center justify-center gap-2 text-[14px] font-semibold text-[var(--brand-fg)] tracking-tight active:scale-[0.98] transition"
+              style={{ background: merchant.branding.brandColor }}
+            >
+              <Phone className="size-4" strokeWidth={2} />
+              Call now
+            </a>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
 
-function Stat({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="flex flex-col gap-1">
-      <span className="label opacity-65">{label}</span>
-      <span className="font-figures text-[26px] leading-none">{value}</span>
-    </div>
-  );
-}
-
-function QuickCard({
-  href,
-  icon,
-  title,
-  meta,
-  brandColor,
+// ───────────────────────────────────────────────────────────────
+// Hero
+// ───────────────────────────────────────────────────────────────
+function Hero({
+  merchant,
+  firstName,
+  cashValue,
+  hasUnlockedReward,
 }: {
-  href: string;
-  icon: React.ReactNode;
-  title: string;
-  meta: string;
-  brandColor: string;
+  merchant: Merchant;
+  firstName: string | null;
+  cashValue: string | null;
+  hasUnlockedReward: boolean;
 }) {
   return (
+    <section className="px-5 pt-5 safe-top">
+      <div className="relative rounded-[28px] overflow-hidden bg-[var(--surface)] shadow-[0_2px_12px_-4px_rgba(0,0,0,0.06)] border border-[var(--border)]">
+        {/* Photo */}
+        <div className="relative aspect-[4/5]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={HERO_PHOTO}
+            alt={`${merchant.name} clinic interior`}
+            className="absolute inset-0 w-full h-full object-cover"
+          />
+          {/* Soft top + bottom gradient for legibility */}
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0) 28%, rgba(0,0,0,0) 65%, rgba(0,0,0,0.45) 100%)",
+            }}
+          />
+
+          {/* Logo top-left + bag top-right */}
+          <div className="absolute top-4 inset-x-4 flex items-start justify-between">
+            <div className="flex items-center gap-2.5">
+              <span
+                className="size-10 rounded-full bg-white shadow-sm flex items-center justify-center"
+                aria-label={merchant.name}
+              >
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M12 2C12 7 8 8 8 12C8 15 10 17 12 17C14 17 16 15 16 12C16 8 12 7 12 2Z"
+                    fill={merchant.branding.brandColor}
+                  />
+                  <path
+                    d="M5 14C8 14 9 16 9 18C9 20 7 21 5 21C3 21 2 19.5 2 18C2 16 3 14 5 14Z"
+                    fill={merchant.branding.brandColor}
+                    opacity="0.6"
+                  />
+                  <path
+                    d="M19 14C22 14 22 16 22 18C22 19.5 21 21 19 21C17 21 15 20 15 18C15 16 16 14 19 14Z"
+                    fill={merchant.branding.brandColor}
+                    opacity="0.6"
+                  />
+                </svg>
+              </span>
+            </div>
+            <CartBadge slug={merchant.slug} brandColor={merchant.branding.brandColor} />
+          </div>
+
+          {/* Floating sticker — unlocked reward */}
+          {hasUnlockedReward ? (
+            <div className="absolute top-20 right-5">
+              <div
+                className="flex items-center gap-2 px-3.5 h-9 rounded-full bg-white shadow-[0_8px_20px_-6px_rgba(0,0,0,0.25)] rotate-[6deg]"
+                style={{ color: merchant.branding.brandColor }}
+              >
+                <Gift className="size-4" strokeWidth={2} />
+                <span className="text-[12px] font-bold tracking-tight">
+                  1 reward unlocked
+                </span>
+              </div>
+            </div>
+          ) : null}
+
+          {/* Welcome line */}
+          <div className="absolute bottom-[72px] left-5 right-5 text-white">
+            <h1 className="text-[26px] font-semibold leading-[1.1] tracking-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.4)]">
+              {firstName ? `Welcome back, ${firstName}!` : `Welcome to ${merchant.name}`}
+            </h1>
+            <p className="text-[13px] opacity-95 mt-1 drop-shadow-[0_1px_4px_rgba(0,0,0,0.4)]">
+              {merchant.name}
+            </p>
+          </div>
+
+          {/* Bottom pill — cash balance OR sign in */}
+          <div className="absolute bottom-4 left-4 right-4">
+            {cashValue ? (
+              <Link
+                href={`/${merchant.slug}/rewards`}
+                className="flex items-center justify-between h-12 px-3 rounded-full bg-white shadow-[0_8px_24px_-8px_rgba(0,0,0,0.3)] active:scale-[0.99] transition"
+              >
+                <div className="flex items-center gap-2.5">
+                  <span
+                    className="h-8 px-3 rounded-full flex items-center text-[13px] font-bold tracking-tight"
+                    style={{
+                      background: `${merchant.branding.brandColor}1f`,
+                      color: merchant.branding.brandColor,
+                    }}
+                  >
+                    {cashValue}
+                  </span>
+                  <span className="text-[13px] font-semibold tracking-tight">
+                    {merchant.branding.cashName}
+                  </span>
+                </div>
+                <ArrowUpRight
+                  className="size-4 mr-1"
+                  strokeWidth={2}
+                  style={{ color: merchant.branding.brandColor }}
+                />
+              </Link>
+            ) : (
+              <Link
+                href={`/${merchant.slug}/login`}
+                className="flex items-center justify-between h-12 px-5 rounded-full bg-white shadow-[0_8px_24px_-8px_rgba(0,0,0,0.3)] active:scale-[0.99] transition"
+              >
+                <span className="text-[13px] font-semibold tracking-tight">
+                  Sign in to view your {merchant.branding.cashName}
+                </span>
+                <ArrowUpRight
+                  className="size-4"
+                  strokeWidth={2}
+                  style={{ color: merchant.branding.brandColor }}
+                />
+              </Link>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ───────────────────────────────────────────────────────────────
+// Product card (TGA-aware)
+// ───────────────────────────────────────────────────────────────
+function ProductCard({
+  product,
+  client,
+  merchant,
+}: {
+  product: CatalogProduct;
+  client: Client | null;
+  merchant: Merchant;
+}) {
+  const eligible = isEligibleForProduct(client, product);
+  const view = getPublicProductView(product, eligible);
+  const lowest = lowestPriceAud(product.pricing);
+
+  return (
     <Link
-      href={href}
-      className="rounded-2xl bg-[var(--surface)] p-4 flex flex-col gap-3 border border-[var(--border)] active:scale-[0.98] transition"
+      href={`/${merchant.slug}/shop/${product.id}`}
+      className="group rounded-2xl bg-[var(--surface)] border border-[var(--border)] overflow-hidden flex flex-col active:scale-[0.98] transition"
     >
-      <span
-        className="size-9 rounded-full flex items-center justify-center"
-        style={{ background: `${brandColor}14`, color: brandColor }}
+      <div
+        className="aspect-[4/3] relative overflow-hidden"
+        style={{
+          background: view.showImage
+            ? `linear-gradient(135deg, ${merchant.branding.brandColor}1a 0%, ${merchant.branding.brandColor}3a 100%)`
+            : `linear-gradient(160deg, var(--surface), color-mix(in srgb, ${merchant.branding.brandColor} 8%, var(--surface)))`,
+        }}
       >
-        {icon}
-      </span>
-      <div>
-        <p className="text-[13.5px] font-semibold leading-tight tracking-tight">{title}</p>
-        <p className="text-[11px] text-[var(--text-muted)] mt-1 tracking-tight">{meta}</p>
+        {view.showImage && product.image ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={product.image}
+            alt={view.displayName}
+            className="absolute inset-0 w-full h-full object-cover"
+            loading="lazy"
+          />
+        ) : (
+          <>
+            <div className="absolute inset-0 flex items-center justify-center">
+              <Stethoscope
+                className="size-7 opacity-60"
+                strokeWidth={1.4}
+                style={{ color: merchant.branding.brandColor }}
+              />
+            </div>
+            <span
+              className="absolute top-2.5 right-2.5 size-6 rounded-full bg-white/85 backdrop-blur flex items-center justify-center"
+              style={{ color: merchant.branding.brandColor }}
+            >
+              <Lock className="size-3" strokeWidth={1.8} />
+            </span>
+          </>
+        )}
+      </div>
+      <div className="p-3.5 flex flex-col gap-1">
+        <p className="text-[13.5px] font-semibold leading-tight tracking-tight line-clamp-1">
+          {view.displayName}
+        </p>
+        <p className="text-[12.5px] text-[var(--text-muted)]">
+          {view.showPrice
+            ? `From ${formatCurrency(lowest, merchant.business.currency)}`
+            : "Book consultation"}
+        </p>
       </div>
     </Link>
   );
 }
 
-function greetingFor(d: Date) {
-  const h = d.getHours();
-  if (h < 12) return "Good morning";
-  if (h < 17) return "Good afternoon";
-  return "Good evening";
+// ───────────────────────────────────────────────────────────────
+// Reward card (horizontal scroller)
+// ───────────────────────────────────────────────────────────────
+function RewardCard({
+  reward,
+  merchant,
+  pointsBalance,
+  client,
+}: {
+  reward: CatalogReward;
+  merchant: Merchant;
+  pointsBalance: number;
+  client: Client | null;
+}) {
+  const unlocked = pointsBalance >= reward.unlocksAtPoints;
+
+  // TGA: if the reward's included product is prescription and the client
+  // isn't eligible, swap the displayed name to the product's publicDisplayName.
+  const includedProduct = (merchant.catalogProducts ?? []).find(
+    (p) => p.id === reward.includedProductId
+  );
+  const eligibleForIncluded = includedProduct
+    ? isEligibleForProduct(client, includedProduct)
+    : true;
+  const displayName =
+    includedProduct && !eligibleForIncluded
+      ? `${reward.discountPercent}% off ${includedProduct.publicDisplayName}`
+      : reward.name;
+
+  return (
+    <article className="w-[200px] shrink-0 rounded-2xl bg-[var(--surface)] border border-[var(--border)] overflow-hidden flex flex-col">
+      <div
+        className="aspect-square relative"
+        style={{
+          background: `linear-gradient(135deg, ${merchant.branding.brandColor}1a 0%, ${merchant.branding.brandColor}38 100%)`,
+        }}
+      >
+        {includedProduct && eligibleForIncluded ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={reward.cover}
+            alt={displayName}
+            className="absolute inset-0 w-full h-full object-cover"
+            loading="lazy"
+          />
+        ) : (
+          <div className="absolute inset-0 flex items-center justify-center">
+            <Gift
+              className="size-9 opacity-60"
+              strokeWidth={1.3}
+              style={{ color: merchant.branding.brandColor }}
+            />
+          </div>
+        )}
+        {/* Points pill on top */}
+        <div className="absolute top-3 left-1/2 -translate-x-1/2">
+          <span
+            className="flex items-center gap-1.5 px-3 h-7 rounded-full bg-white shadow-sm text-[11px] font-bold tracking-wide"
+            style={{ color: merchant.branding.brandColor }}
+          >
+            {!unlocked ? <Lock className="size-3" strokeWidth={2.4} /> : null}
+            {reward.unlocksAtPoints} POINTS
+          </span>
+        </div>
+      </div>
+      <div className="p-3.5 flex flex-col gap-1.5">
+        <p className="text-[13px] font-semibold leading-tight tracking-tight line-clamp-2 min-h-[32px]">
+          {displayName}
+        </p>
+        {reward.convertibleToCashAud ? (
+          <p className="text-[11px] text-[var(--text-muted)] leading-snug">
+            Can convert to {formatCurrency(reward.convertibleToCashAud, merchant.business.currency)}{" "}
+            {merchant.branding.cashName}
+          </p>
+        ) : (
+          <p className="text-[11px] text-[var(--text-muted)] leading-snug">
+            Valid for {reward.expiresInDays} days after unlock
+          </p>
+        )}
+      </div>
+    </article>
+  );
 }
 
-function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString("en-AU", { day: "numeric", month: "short" });
+// ───────────────────────────────────────────────────────────────
+// Article (Educate yourself)
+// ───────────────────────────────────────────────────────────────
+function ArticleCard({
+  post,
+  slug,
+  brandColor,
+}: {
+  post: { id: string; title: string; excerpt: string; image: string };
+  slug: string;
+  brandColor: string;
+}) {
+  const isExternal = post.image.startsWith("http");
+  return (
+    <Link
+      href={`/${slug}/education/${post.id}`}
+      className="block rounded-2xl overflow-hidden bg-[var(--surface)] border border-[var(--border)] active:scale-[0.99] transition"
+    >
+      <div
+        className="aspect-[16/9] relative"
+        style={{
+          background: `linear-gradient(135deg, ${brandColor}1a 0%, ${brandColor}3a 100%)`,
+        }}
+      >
+        {isExternal ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={post.image}
+            alt={post.title}
+            className="absolute inset-0 w-full h-full object-cover"
+            loading="lazy"
+          />
+        ) : null}
+      </div>
+      <div className="p-5">
+        <h3 className="text-[16px] font-semibold leading-snug tracking-tight">
+          {genericiseTgaCopy(post.title)}
+        </h3>
+        <p className="text-[13px] text-[var(--text-muted)] leading-relaxed mt-2 line-clamp-3">
+          {genericiseTgaCopy(post.excerpt)}
+        </p>
+      </div>
+    </Link>
+  );
 }

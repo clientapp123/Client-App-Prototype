@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { getMerchant } from "@/data/merchants";
 import { TopBar } from "@/components/patient/TopBar";
+import { genericiseTgaCopy } from "@/lib/utils";
 
 export default async function EducationPostPage({
   params,
@@ -33,10 +34,10 @@ export default async function EducationPostPage({
         </div>
         <div className="px-6">
           <h1 className="font-display text-[36px] leading-[0.98] tracking-[-0.03em] mb-5">
-            {post.title}
+            {genericiseTgaCopy(post.title)}
           </h1>
           <div className="prose prose-sm max-w-none text-[15px] text-[var(--text-soft)] leading-[1.7] whitespace-pre-line">
-            {post.body}
+            {genericiseTgaCopy(post.body)}
           </div>
         </div>
       </article>

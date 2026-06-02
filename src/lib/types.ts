@@ -217,9 +217,16 @@ export type CatalogProduct = {
   isPrescription: boolean;
   /**
    * Generic, TGA-safe display name shown to non-eligible (public-tier) users.
-   * E.g. "Anti-wrinkle consultation" instead of "BOTOX® Cosmetic".
+   * Uses outcome language ("Facial Rejuvenation"), never a brand or banned
+   * phrase like "anti-wrinkle" / "dermal filler".
    */
   publicDisplayName: string;
+  /**
+   * Optional TGA-safe marketing description shown to non-eligible (public-tier)
+   * users in place of the real `description`. Synonym-rich outcome copy
+   * (rejuvenate, restore, refresh, renew, smooth) with a consultation framing.
+   */
+  publicDescription?: string;
   /** Classification used by TGA gating helpers. */
   productClass: ProductClass;
 };

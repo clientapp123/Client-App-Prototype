@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ArrowUpRight, Clock } from "lucide-react";
 import { getMerchant } from "@/data/merchants";
 import { TopBar } from "@/components/patient/TopBar";
+import { genericiseTgaCopy } from "@/lib/utils";
 
 function formatDate(iso: string) {
   return new Date(iso).toLocaleDateString("en-AU", { day: "numeric", month: "short" });
@@ -15,13 +16,13 @@ export default async function OffersPage({ params }: { params: Promise<{ slug: s
 
   return (
     <>
-      <TopBar title="Offers" eyebrow="Limited time" />
-      <div className="px-5 pt-6 pb-8 flex flex-col gap-7">
+      <TopBar title="Offers" eyebrow="Limited time" back={`/${merchant.slug}`} />
+      <div className="px-5 pt-5 pb-10 flex flex-col gap-7">
         <header>
           <h2 className="font-display text-[32px] leading-[0.95] tracking-[-0.03em] mb-2">
             Worth your
             <br />
-            <span className="italic">attention.</span>
+            <span className="text-[var(--text-muted)]">attention.</span>
           </h2>
         </header>
 
@@ -31,7 +32,7 @@ export default async function OffersPage({ params }: { params: Promise<{ slug: s
               key={offer.id}
               href={offer.ctaHref}
               className={
-                "block rounded-[28px] p-6 relative overflow-hidden active:scale-[0.995] transition " +
+                "block rounded-[28px] p-6 relative overflow-hidden active:scale-[0.995] transition shadow-[var(--shadow-card)] " +
                 (i === 0 ? "text-white" : "bg-[var(--surface)] border border-[var(--border)]")
               }
               style={
@@ -53,10 +54,7 @@ export default async function OffersPage({ params }: { params: Promise<{ slug: s
               <div className="relative flex flex-col gap-5">
                 <div className="flex items-start justify-between">
                   <span
-                    className={
-                      "label " +
-                      (i === 0 ? "opacity-70" : "text-[var(--text-muted)]")
-                    }
+                    className={"label " + (i === 0 ? "opacity-70" : "text-[var(--text-muted)]")}
                   >
                     {i === 0 ? "Most loved" : "Offer"}
                   </span>
@@ -70,7 +68,7 @@ export default async function OffersPage({ params }: { params: Promise<{ slug: s
                   </span>
                 </div>
                 <h3 className="font-display text-[30px] leading-[0.98] tracking-[-0.025em] max-w-[88%]">
-                  {offer.title}
+                  {genericiseTgaCopy(offer.title)}
                 </h3>
                 <p
                   className={
@@ -78,20 +76,14 @@ export default async function OffersPage({ params }: { params: Promise<{ slug: s
                     (i === 0 ? "opacity-85" : "text-[var(--text-soft)]")
                   }
                 >
-                  {offer.subtitle}
+                  {genericiseTgaCopy(offer.subtitle)}
                 </p>
                 <span
                   className={
                     "inline-flex items-center gap-1.5 text-[13px] font-medium mt-1 px-4 py-2 rounded-full self-start tracking-tight " +
-                    (i === 0
-                      ? "bg-white/15 backdrop-blur"
-                      : "text-[var(--brand-fg)]")
+                    (i === 0 ? "bg-white/15 backdrop-blur" : "text-[var(--brand-fg)]")
                   }
-                  style={
-                    i === 0
-                      ? undefined
-                      : { background: merchant.branding.brandColor }
-                  }
+                  style={i === 0 ? undefined : { background: merchant.branding.brandColor }}
                 >
                   {offer.ctaLabel}
                   <ArrowUpRight className="size-3.5" />

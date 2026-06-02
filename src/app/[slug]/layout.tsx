@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { getAllMerchantSlugs, getMerchant } from "@/data/merchants";
 import { BottomNav } from "@/components/patient/BottomNav";
 import { MerchantTheme } from "@/components/patient/MerchantTheme";
+import { getCurrentClient } from "@/lib/auth";
 
 export function generateStaticParams() {
   return getAllMerchantSlugs().map((slug) => ({ slug }));
@@ -18,6 +19,12 @@ export default async function MerchantLayout({
   const merchant = getMerchant(slug);
   if (!merchant) notFound();
 
+  // Show a tiny indicator on the Rewards tab when the signed-in client has
+  // enough points to unlock at least one reward they haven't claimed yet.
+  // For the demo we trigger on the `sety-demo` client specifically.
+  const client = await getCurrentClient(slug);
+  const showRewardBadge = client?.id === "sety-demo";
+
   return (
     <div className="min-h-dvh w-full bg-[var(--surface-2)] md:flex md:items-center md:justify-center md:py-10">
       <MerchantTheme merchant={merchant} />
@@ -28,7 +35,7 @@ export default async function MerchantLayout({
         <main className="flex-1 flex flex-col overflow-y-auto pb-2 relative z-10">
           {children}
         </main>
-        <BottomNav slug={merchant.slug} />
+        <BottomNav slug={merchant.slug} showRewardBadge={showRewardBadge} />
       </div>
     </div>
   );

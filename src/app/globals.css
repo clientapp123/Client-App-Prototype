@@ -1,24 +1,36 @@
 @import "tailwindcss";
 
 :root {
-  /* Brand (overridden per-merchant via inline style) */
-  --brand: #7B5B47;
-  --brand-fg: #fefdfb;
-  --brand-soft: #7B5B4710;
+  /* Brand (overridden per-merchant via inline style) — elegant muted rose */
+  --brand: #C8517B;
+  --brand-fg: #ffffff;
+  --brand-soft: #C8517B14;
 
-  /* Surface */
-  --bg: #f6f3ee;
-  --surface: #fefdfb;
-  --surface-2: #efeae2;
+  /* Surface — warm ivory app, pure white cards on top */
+  --bg: #FBF8F6;
+  --surface: #ffffff;
+  --surface-2: #F3ECE6;
 
-  /* Ink */
-  --text: #1a1814;
-  --text-soft: #4a463f;
-  --text-muted: #86807a;
+  /* Soft secondaries — blush + sand/champagne tints */
+  --blush: #F6E4EA;
+  --sand: #EFE6DC;
+
+  /* Premium gold — tier badges, VIP, reward shimmer */
+  --gold: #C9A86A;
+
+  /* Ink — warm near-black / plum */
+  --text: #2A1F26;
+  --ink: #2A1F26;
+  --text-soft: #6B5560;
+  --text-muted: #9C8893;
 
   /* Lines */
-  --border: rgba(26, 24, 20, 0.08);
-  --border-strong: rgba(26, 24, 20, 0.14);
+  --border: #EDE3DD;
+  --border-strong: #DECEC5;
+
+  /* Elevation — soft warm shadow */
+  --shadow-card: 0 4px 24px rgba(61, 31, 46, 0.08);
+  --radius-card: 22px;
 }
 
 @theme inline {
@@ -27,7 +39,11 @@
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
+  --color-blush: var(--blush);
+  --color-sand: var(--sand);
+  --color-gold: var(--gold);
   --color-text: var(--text);
+  --color-ink: var(--ink);
   --color-text-soft: var(--text-soft);
   --color-text-muted: var(--text-muted);
   --color-border: var(--border);
@@ -52,24 +68,29 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Editorial display — reserved for hero + large numerics where the serif shines */
+/* Display headings — bold, clean sans-serif (Dermis aesthetic, NO serif/italic) */
 .font-display {
-  font-family: var(--font-display), "Times New Roman", Georgia, serif;
-  font-feature-settings: "ss01", "ss03", "ss05";
-  font-optical-sizing: auto;
-  font-weight: 500;
-  letter-spacing: -0.02em;
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  font-feature-settings: "ss01", "ss02";
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-style: normal !important;
 }
+/* Numerics — heavy, tabular sans (never fancy serif per readability rule) */
 .font-figures {
-  font-family: var(--font-display), Georgia, serif;
-  font-feature-settings: "tnum", "ss03";
-  font-optical-sizing: auto;
-  font-weight: 500;
-  letter-spacing: -0.025em;
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  font-feature-settings: "tnum";
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-style: normal !important;
 }
 .font-sans-tight {
   font-weight: 600;
   letter-spacing: -0.015em;
+}
+/* Neutralise any leftover italic utility — outcome/premium aesthetic stays upright */
+[data-merchant] .italic {
+  font-style: normal;
 }
 
 /* Editorial small-caps label */

@@ -178,7 +178,9 @@ export const TREATMENT_CATALOG: CatalogTreatment[] = [
       name: "JUVÉDERM®",
       isPrescription: true,
       productClass: "injectables_filler",
-      publicDisplayName: "Dermal filler consultation",
+      publicDisplayName: "Volume & Contour",
+      publicDescription:
+        "Restore lost volume and refine your natural contours for a refreshed, lifted look — personalised in consultation.",
       description:
         "Restore your youth and enhance your natural beauty with Juvederm. This leading collection of hyaluronic acid fillers smooths away wrinkles, restores lost volume, and sculpts your features for a refreshed, natural-looking result. Whether you want to plump your lips, lift your cheeks, or soften smile lines, Juvederm offers a customized treatment to help you look and feel your best instantly.",
       durationMinutes: 30,
@@ -214,7 +216,9 @@ export const TREATMENT_CATALOG: CatalogTreatment[] = [
       name: "BOTOX® Cosmetic",
       isPrescription: true,
       productClass: "injectables_toxin",
-      publicDisplayName: "Anti-wrinkle consultation",
+      publicDisplayName: "Facial Rejuvenation",
+      publicDescription:
+        "Soften the look of fine lines and refresh tired expressions with a tailored rejuvenation plan, designed by our medical team in a private consultation.",
       description:
         "Smooth away wrinkles and refresh your look with BOTOX® Cosmetic. This #1 selling treatment is FDA-approved to temporarily reduce the appearance of moderate to severe frown lines, crow's feet, and forehead lines. In one quick, 10-minute session, you can achieve a natural, more youthful appearance with no downtime.",
       durationMinutes: 15,
@@ -339,7 +343,9 @@ export const TREATMENT_CATALOG: CatalogTreatment[] = [
       name: "Morpheus8",
       isPrescription: true,
       productClass: "energy_device",
-      publicDisplayName: "Skin tightening consultation",
+      publicDisplayName: "Skin Tightening & Renewal",
+      publicDescription:
+        "Firm, smooth and renew skin texture with an advanced skin-tightening plan tailored to you in consultation.",
       description:
         "Morpheus8 is safe for all skin types and tones, and can be used to treat the face, neck, abdomen, and more. Whether you're targeting fine lines and wrinkles, acne scars, enlarged pores, skin laxity, or uneven texture, Morpheus8 delivers customised, long-lasting results that continue to improve over the following months. The result is visibly firmer, smoother, and more youthful-looking skin, without surgery or significant downtime.",
       durationMinutes: 60,
@@ -538,7 +544,9 @@ export const TREATMENT_CATALOG: CatalogTreatment[] = [
       name: "Restylane Lyft",
       isPrescription: true,
       productClass: "injectables_filler",
-      publicDisplayName: "Dermal filler consultation",
+      publicDisplayName: "Volume & Contour",
+      publicDescription:
+        "Replenish volume and smooth the look of deeper lines for a naturally renewed appearance — personalised in consultation.",
       description:
         "Lift, contour, and redefine your look with Restylane Lyft. As the first and only FDA-approved hyaluronic acid filler for both the face and hands, Lyft restores lost volume to your cheeks and smooths away smile lines for a subtle, natural-looking lift. Achieve a smoother, firmer, and more youthful appearance in a single treatment, with results that are both immediate and long-lasting.",
       durationMinutes: 30,

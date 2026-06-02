@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getMerchant } from "@/data/merchants";
 import { TopBar } from "@/components/patient/TopBar";
+import { genericiseTgaCopy } from "@/lib/utils";
 
 export default async function EducationPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -45,8 +46,8 @@ export default async function EducationPage({ params }: { params: Promise<{ slug
                     year: "numeric",
                   })}
                 </p>
-                <h3 className="font-display text-[20px] leading-snug tracking-[-0.02em]">{post.title}</h3>
-                <p className="text-[13.5px] text-[var(--text-muted)] leading-relaxed line-clamp-2">{post.excerpt}</p>
+                <h3 className="font-display text-[20px] leading-snug tracking-[-0.02em]">{genericiseTgaCopy(post.title)}</h3>
+                <p className="text-[13.5px] text-[var(--text-muted)] leading-relaxed line-clamp-2">{genericiseTgaCopy(post.excerpt)}</p>
               </div>
             </Link>
           ))}

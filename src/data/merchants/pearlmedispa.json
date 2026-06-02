@@ -6,8 +6,8 @@
   "branding": {
     "appIcon": "/merchants/pearlmedispa/icon.png",
     "logo": "/merchants/pearlmedispa/logo.svg",
-    "brandColor": "#7B5B47",
-    "greetingTextColor": "#1A1A1A",
+    "brandColor": "#C8517B",
+    "greetingTextColor": "#FFFFFF",
     "font": "var(--font-geist-sans)",
     "cashName": "Pearl Cash",
     "bannerImage": "/merchants/pearlmedispa/banner.jpg"
@@ -147,6 +147,30 @@
     }
   ],
   "education": [
+    {
+      "id": "e-consultation",
+      "title": "What to expect from a skin consultation. Is it painful?",
+      "excerpt": "A walk-through of your first 30 minutes at Pearl Medispa — skin scan, conversation, and the plan we build for you.",
+      "body": "Your first skin consultation at Pearl Medispa is 30 minutes, free, and pressure-free. We start with a guided skin scan, talk through what you've tried, what you'd change if you could, and what you'd absolutely keep. Then our medical team maps out a treatment plan that respects your timeline and your budget.\n\nThere's no obligation to book anything afterwards. Many of our regulars first walked through the door for the consultation alone, then chose what suited them after a few days of thinking.\n\nThe scan itself is painless — a soft-lit camera and a short questionnaire — but the most useful 30 minutes you can spend on your skin this year.",
+      "image": "https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1200&q=80&auto=format&fit=crop",
+      "publishedAt": "2026-05-20"
+    },
+    {
+      "id": "e-laser-facials",
+      "title": "Real people. Real results. What our laser facials achieve.",
+      "excerpt": "Pigmentation, fine lines, sun damage — what a course of non-invasive laser facials can realistically change.",
+      "body": "Laser facials are the workhorse of modern skin treatment. Non-invasive, no needles, no downtime — and over a course of three to five sessions, genuinely transformative for pigmentation, texture, fine lines, and post-sun damage.\n\nWhat to expect: a warm tingle (not a burn), about 45 minutes on the bed, mild pinkness for an hour after. Then go to dinner. The results compound — most of our clients see the biggest shift between sessions two and three, then it stabilises into glowing, even-toned skin that holds for months.\n\nWe use medical-grade Alma and Cutera platforms. Both are gentle enough for sensitive skin and powerful enough to do real work.",
+      "image": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1200&q=80&auto=format&fit=crop",
+      "publishedAt": "2026-05-10"
+    },
+    {
+      "id": "e-hydrafacial-science",
+      "title": "Hydrafacial: the science behind that post-glow look.",
+      "excerpt": "Why everyone's skin looks airbrushed after a Hydrafacial — and how long the glow actually lasts.",
+      "body": "The Hydrafacial is the most popular treatment we run, and there's a reason. In 45 minutes it cleanses, exfoliates, extracts and hydrates — all in one device, all in one session. The 'wow' factor most clients feel immediately afterwards is not marketing: it's the combination of suction-based pore decongestion plus a multi-step infusion of hyaluronic acid, antioxidants and peptides.\n\nThe glow holds for around 5–7 days at its peak, but the deeper skin-quality benefits — clearer pores, smoother texture, better tolerance to active skincare — accumulate. Monthly Hydrafacials are a sweet spot for clients who want consistent, low-effort skin health.\n\nNo downtime. Wear makeup tomorrow. Or don't.",
+      "image": "https://images.unsplash.com/photo-1612817288484-6f916006741a?w=1200&q=80&auto=format&fit=crop",
+      "publishedAt": "2026-04-28"
+    },
     {
       "id": "e-about",
       "title": "About Pearl Medispa",
