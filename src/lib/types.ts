@@ -99,6 +99,55 @@ export type EducationPost = {
 };
 
 // ─────────────────────────────────────────────────────────────
+// TGA compliance — product classification + client eligibility
+// ─────────────────────────────────────────────────────────────
+
+/**
+ * TGA-compliance classification for catalog products.
+ *
+ * Australian regulators (TGA) ban advertising Schedule 4 prescription
+ * products (BOTOX, Juvederm, Restylane, certain energy devices) to anyone
+ * who isn't a verified existing patient with documented in-person or video
+ * consultation for that specific treatment class. `productClass` is the
+ * grouping that gating helpers check against `Client.eligibilities`.
+ */
+export type ProductClass =
+  | "injectables_toxin"      // BOTOX, Dysport
+  | "injectables_filler"     // Juvederm, Restylane
+  | "energy_device"          // Coolsculpting, Emsculpt, Morpheus8, BTL Emface, Sofwave
+  | "laser"                  // Alma, Cutera, Cynosure
+  | "skin_facial"            // Hydrafacial
+  | "skincare_retail";       // Skinceuticals, Galderma Alastin
+
+/**
+ * A documented consultation that grants a client visibility into one product
+ * class. Required to satisfy TGA "existing patient" advertising rules.
+ */
+export interface ClientTreatmentEligibility {
+  productClass: ProductClass;
+  consultedAt: string;       // ISO date
+  consultedMethod: "in_person" | "video";
+  consentedAt: string;       // ISO date
+}
+
+/**
+ * A patient record stored against a single merchant. `eligibilities` drives
+ * what prescription products this client may see in the public app.
+ */
+export interface Client {
+  id: string;
+  merchantSlug: string;
+  name: string;
+  email: string;
+  phone: string;
+  pointsBalance: number;
+  cashBalanceCents: number;
+  tier: "Bronze" | "Silver" | "Gold" | "Platinum";
+  visitsCount: number;
+  eligibilities: ClientTreatmentEligibility[];
+}
+
+// ─────────────────────────────────────────────────────────────
 // Treatment catalog — rich product + reward types for clinic onboarding
 // ─────────────────────────────────────────────────────────────
 
@@ -160,6 +209,19 @@ export type CatalogProduct = {
   clientResults: ClientResultPhoto[];
   /** If true, the patient must complete a consult before booking. */
   requiresConsultation: boolean;
+  /**
+   * True if this is a Schedule 4 prescription product under Australian
+   * TGA rules. Prescription products may only be advertised to verified
+   * existing patients with a documented consultation for this productClass.
+   */
+  isPrescription: boolean;
+  /**
+   * Generic, TGA-safe display name shown to non-eligible (public-tier) users.
+   * E.g. "Anti-wrinkle consultation" instead of "BOTOX® Cosmetic".
+   */
+  publicDisplayName: string;
+  /** Classification used by TGA gating helpers. */
+  productClass: ProductClass;
 };
 
 export type CatalogReward = {

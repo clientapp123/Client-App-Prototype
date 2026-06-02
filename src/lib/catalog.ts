@@ -15,6 +15,7 @@ import type {
   CatalogProduct,
   CatalogReward,
   CatalogTreatment,
+  Client,
   Merchant,
   Product,
   ProductPricing,
@@ -49,19 +50,74 @@ export function formatPricingLabel(pricing: ProductPricing): string {
   return `from $${lowest.toLocaleString()}`;
 }
 
+// ─────────────────────────────────────────────────────────────
+// TGA-compliance gating helpers
+// ─────────────────────────────────────────────────────────────
+
+/**
+ * True iff `client` is allowed to see this product's real name, price,
+ * image, and booking CTA under TGA advertising rules.
+ *
+ * - Non-prescription products: anyone (logged-in or anonymous) is eligible.
+ * - Prescription products: client must have a `ClientTreatmentEligibility`
+ *   record for the matching `productClass`.
+ */
+export function isEligibleForProduct(
+  client: Client | null,
+  product: CatalogProduct
+): boolean {
+  if (!product.isPrescription) return true;
+  if (!client) return false;
+  return client.eligibilities.some((e) => e.productClass === product.productClass);
+}
+
+/**
+ * Public-tier view model. UI components consume this rather than reading
+ * the raw product so that TGA-restricted fields stay hidden by default.
+ */
+export function getPublicProductView(product: CatalogProduct, isEligible: boolean) {
+  return {
+    displayName: isEligible ? product.name : product.publicDisplayName,
+    description: isEligible
+      ? product.description
+      : "Book a consultation with our medical team to discuss this treatment.",
+    showPrice: isEligible,
+    showImage: isEligible,
+    showResults: isEligible,
+    showBookCTA: isEligible,
+    requiresConsult: product.isPrescription && !isEligible,
+  };
+}
+
 /**
  * Convert a rich CatalogProduct to the legacy flat Product shape so
  * existing patient-app screens (built against v1 schema) keep working.
  * Uses the lowest variation/bundle price for the display.
+ *
+ * If `client` is provided AND the client is NOT eligible AND the product
+ * is prescription, the flat shape is sanitized for TGA compliance:
+ *   - name → publicDisplayName
+ *   - price → 0
+ *   - image → ""
+ * If `client` is omitted, the original (un-gated) shape is returned for
+ * backwards compatibility with existing callers.
  */
-export function flattenCatalogProduct(p: CatalogProduct): Product {
+export function flattenCatalogProduct(
+  p: CatalogProduct,
+  client?: Client | null
+): Product {
+  const gated =
+    client !== undefined &&
+    p.isPrescription &&
+    !isEligibleForProduct(client ?? null, p);
+
   return {
     id: p.id,
-    name: p.name,
+    name: gated ? p.publicDisplayName : p.name,
     category: p.brand,
     description: p.description,
-    price: lowestPriceAud(p.pricing),
-    image: p.image,
+    price: gated ? 0 : lowestPriceAud(p.pricing),
+    image: gated ? "" : p.image,
     durationMinutes: p.durationMinutes,
   };
 }
@@ -70,10 +126,16 @@ export function flattenCatalogProduct(p: CatalogProduct): Product {
  * Apply a list of catalog treatments (by product id) to a merchant.
  * Returns a NEW merchant object — does not mutate. Idempotent: re-applying
  * the same ids replaces (not duplicates) the existing catalog entries.
+ *
+ * Pass `client` to sanitize the legacy flat `products` array for the
+ * current viewer (prescription products the client isn't eligible for are
+ * masked). The rich `catalogProducts` array is passed through verbatim;
+ * downstream UI should apply `getPublicProductView` per product.
  */
 export function applyTreatmentsToMerchant(
   merchant: Merchant,
-  treatmentProductIds: string[]
+  treatmentProductIds: string[],
+  client?: Client | null
 ): Merchant {
   const treatments = treatmentProductIds
     .map((id) => findTreatmentByProductId(id))
@@ -89,7 +151,9 @@ export function applyTreatmentsToMerchant(
   const existingFlatProductsNotFromCatalog = merchant.products.filter(
     (p) => !findTreatmentByProductId(p.id)
   );
-  const flattenedFromCatalog = newCatalogProducts.map(flattenCatalogProduct);
+  const flattenedFromCatalog = newCatalogProducts.map((p) =>
+    flattenCatalogProduct(p, client)
+  );
 
   return {
     ...merchant,
@@ -102,12 +166,13 @@ export function applyTreatmentsToMerchant(
 /** Convenience: apply by brand labels (case-insensitive) instead of product ids. */
 export function applyTreatmentsByBrandLabels(
   merchant: Merchant,
-  brandLabels: string[]
+  brandLabels: string[],
+  client?: Client | null
 ): Merchant {
   const productIds = brandLabels
     .map((b) => findTreatmentByBrand(b)?.product.id)
     .filter((id): id is string => id !== undefined);
-  return applyTreatmentsToMerchant(merchant, productIds);
+  return applyTreatmentsToMerchant(merchant, productIds, client);
 }
 
 export { findTreatmentByBrand, findTreatmentByProductId, TREATMENT_CATALOG };

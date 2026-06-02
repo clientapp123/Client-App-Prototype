@@ -1,0 +1,82 @@
+[
+  {
+    "id": "sety-demo",
+    "merchantSlug": "pearlmedispa",
+    "name": "Sety Demo",
+    "email": "sety.demo@pearlmedispa.example",
+    "phone": "+61 400 000 001",
+    "pointsBalance": 245,
+    "cashBalanceCents": 4500,
+    "tier": "Silver",
+    "visitsCount": 7,
+    "eligibilities": [
+      {
+        "productClass": "injectables_toxin",
+        "consultedAt": "2025-09-12T10:00:00.000Z",
+        "consultedMethod": "in_person",
+        "consentedAt": "2025-09-12T10:00:00.000Z"
+      },
+      {
+        "productClass": "injectables_filler",
+        "consultedAt": "2025-11-04T14:30:00.000Z",
+        "consultedMethod": "in_person",
+        "consentedAt": "2025-11-04T14:30:00.000Z"
+      },
+      {
+        "productClass": "energy_device",
+        "consultedAt": "2026-02-18T09:15:00.000Z",
+        "consultedMethod": "in_person",
+        "consentedAt": "2026-02-18T09:15:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "jane-new",
+    "merchantSlug": "pearlmedispa",
+    "name": "Jane New",
+    "email": "jane.new@pearlmedispa.example",
+    "phone": "+61 400 000 002",
+    "pointsBalance": 0,
+    "cashBalanceCents": 0,
+    "tier": "Bronze",
+    "visitsCount": 1,
+    "eligibilities": []
+  },
+  {
+    "id": "michelle-vip",
+    "merchantSlug": "pearlmedispa",
+    "name": "Michelle VIP",
+    "email": "michelle.vip@pearlmedispa.example",
+    "phone": "+61 400 000 003",
+    "pointsBalance": 1240,
+    "cashBalanceCents": 24500,
+    "tier": "Gold",
+    "visitsCount": 23,
+    "eligibilities": [
+      {
+        "productClass": "injectables_toxin",
+        "consultedAt": "2024-05-21T11:00:00.000Z",
+        "consultedMethod": "in_person",
+        "consentedAt": "2024-05-21T11:00:00.000Z"
+      },
+      {
+        "productClass": "injectables_filler",
+        "consultedAt": "2024-07-09T13:45:00.000Z",
+        "consultedMethod": "in_person",
+        "consentedAt": "2024-07-09T13:45:00.000Z"
+      },
+      {
+        "productClass": "energy_device",
+        "consultedAt": "2025-01-14T15:20:00.000Z",
+        "consultedMethod": "in_person",
+        "consentedAt": "2025-01-14T15:20:00.000Z"
+      },
+      {
+        "productClass": "laser",
+        "consultedAt": "2025-08-03T10:30:00.000Z",
+        "consultedMethod": "in_person",
+        "consentedAt": "2025-08-03T10:30:00.000Z"
+      }
+    ]
+  }
+]

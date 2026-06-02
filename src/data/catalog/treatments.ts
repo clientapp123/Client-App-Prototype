@@ -23,6 +23,9 @@ export const TREATMENT_CATALOG: CatalogTreatment[] = [
       id: "hydrafacial",
       brand: "Hydrafacial",
       name: "Hydrafacial",
+      isPrescription: false,
+      productClass: "skin_facial",
+      publicDisplayName: "Hydrafacial",
       description:
         "This revolutionary treatment deeply cleanses, exfoliates, and extracts impurities while simultaneously infusing your skin with nourishing, hydrating serums. In just one session, you'll see a noticeable improvement in fine lines, firmness, and texture, revealing a radiant, healthy glow with zero downtime. It's more than a facial; it's the future of skin health, customized just for you. Book your appointment today and discover your best skin ever.",
       durationMinutes: 45,
@@ -69,6 +72,9 @@ export const TREATMENT_CATALOG: CatalogTreatment[] = [
       id: "emsculpt-neo",
       brand: "BTL",
       name: "Emsculpt Neo",
+      isPrescription: false,
+      productClass: "energy_device",
+      publicDisplayName: "Emsculpt Neo",
       description:
         "Redefine your body and build muscle faster than ever with Emsculpt Neo. This revolutionary, non-invasive treatment simultaneously melts away stubborn fat with radiofrequency and builds 25% more muscle with advanced electromagnetic energy. In just 30 minutes, you can achieve the toned, sculpted look you've always wanted without surgery, sweat, or downtime.",
       durationMinutes: 45,
@@ -115,6 +121,9 @@ export const TREATMENT_CATALOG: CatalogTreatment[] = [
       id: "coolsculpting",
       brand: "Coolsculpting",
       name: "Coolsculpting",
+      isPrescription: false,
+      productClass: "energy_device",
+      publicDisplayName: "Coolsculpting",
       description:
         "Freeze away stubborn fat for good with CoolSculpting. This FDA-cleared, non-surgical treatment uses controlled cooling to target and eliminate unwanted fat cells that are resistant to diet and exercise. Achieve a slimmer, more sculpted silhouette with no needles, no surgery, and no downtime.",
       durationMinutes: 45,
@@ -167,6 +176,9 @@ export const TREATMENT_CATALOG: CatalogTreatment[] = [
       id: "juvederm",
       brand: "Allergan Aesthetics",
       name: "JUVÉDERM®",
+      isPrescription: true,
+      productClass: "injectables_filler",
+      publicDisplayName: "Dermal filler consultation",
       description:
         "Restore your youth and enhance your natural beauty with Juvederm. This leading collection of hyaluronic acid fillers smooths away wrinkles, restores lost volume, and sculpts your features for a refreshed, natural-looking result. Whether you want to plump your lips, lift your cheeks, or soften smile lines, Juvederm offers a customized treatment to help you look and feel your best instantly.",
       durationMinutes: 30,
@@ -200,6 +212,9 @@ export const TREATMENT_CATALOG: CatalogTreatment[] = [
       id: "botox",
       brand: "Allergan Aesthetics",
       name: "BOTOX® Cosmetic",
+      isPrescription: true,
+      productClass: "injectables_toxin",
+      publicDisplayName: "Anti-wrinkle consultation",
       description:
         "Smooth away wrinkles and refresh your look with BOTOX® Cosmetic. This #1 selling treatment is FDA-approved to temporarily reduce the appearance of moderate to severe frown lines, crow's feet, and forehead lines. In one quick, 10-minute session, you can achieve a natural, more youthful appearance with no downtime.",
       durationMinutes: 15,
@@ -233,6 +248,9 @@ export const TREATMENT_CATALOG: CatalogTreatment[] = [
       id: "alastin-cleanser",
       brand: "Galderma",
       name: "Alastin Gentle Cleanser",
+      isPrescription: false,
+      productClass: "skincare_retail",
+      publicDisplayName: "Alastin Gentle Cleanser",
       description:
         "A gentle foaming gel cleanser specifically designed to remove impurities and leave a clean finish.",
       tags: ["Hydration", "Texture"],
@@ -270,6 +288,9 @@ export const TREATMENT_CATALOG: CatalogTreatment[] = [
       id: "alma-harmony",
       brand: "Alma",
       name: "Alma Harmony Non-Invasive Laser Facial",
+      isPrescription: false,
+      productClass: "laser",
+      publicDisplayName: "Alma Harmony Laser Facial",
       description:
         "From reducing pigmentation, age spots, and sun damage to smoothing fine lines, minimising acne scars, and improving skin texture — Alma Harmony delivers customised, precision-driven results with little to no downtime. Whether you're treating your face, neck, or body, experience visible improvements after just one session and long-lasting results that keep getting better over time.",
       durationMinutes: 45,
@@ -316,6 +337,9 @@ export const TREATMENT_CATALOG: CatalogTreatment[] = [
       id: "morpheus8",
       brand: "Inmode",
       name: "Morpheus8",
+      isPrescription: true,
+      productClass: "energy_device",
+      publicDisplayName: "Skin tightening consultation",
       description:
         "Morpheus8 is safe for all skin types and tones, and can be used to treat the face, neck, abdomen, and more. Whether you're targeting fine lines and wrinkles, acne scars, enlarged pores, skin laxity, or uneven texture, Morpheus8 delivers customised, long-lasting results that continue to improve over the following months. The result is visibly firmer, smoother, and more youthful-looking skin, without surgery or significant downtime.",
       durationMinutes: 60,
@@ -350,6 +374,9 @@ export const TREATMENT_CATALOG: CatalogTreatment[] = [
       id: "cutera-xeo",
       brand: "Cutera",
       name: "Cutera Xeo®",
+      isPrescription: false,
+      productClass: "laser",
+      publicDisplayName: "Cutera Xeo Laser",
       description:
         "The Cutera Xeo® is a customisable, multi-application laser and light-based platform FDA-cleared for over 130 indications. Using advanced 1064 nm Nd:YAG laser and IPL technology, it targets vascular lesions, pigmentation, unwanted hair, acne, and wrinkles — all in one system. Suitable for all skin types, with little to no downtime.",
       durationMinutes: 45,
@@ -384,6 +411,9 @@ export const TREATMENT_CATALOG: CatalogTreatment[] = [
       id: "emface",
       brand: "BTL",
       name: "Emface®",
+      isPrescription: false,
+      productClass: "energy_device",
+      publicDisplayName: "BTL Emface",
       description:
         "Emface® by BTL is the world's first non-invasive treatment that simultaneously tones facial muscles and tightens skin — no needles, no surgery, no downtime. Using synchronised Radiofrequency and HIFES® technology, it lifts and sculpts the forehead, cheeks, jawline, and double chin in just 20 minutes. Clinically proven to reduce wrinkles by 37% and increase facial lift by 23%.",
       durationMinutes: 20,
@@ -417,6 +447,9 @@ export const TREATMENT_CATALOG: CatalogTreatment[] = [
       id: "skinceuticals-ce-ferulic",
       brand: "Skinceuticals",
       name: "Skinceuticals C E Ferulic® serum",
+      isPrescription: false,
+      productClass: "skincare_retail",
+      publicDisplayName: "Skinceuticals C E Ferulic",
       description:
         "A revolutionary daytime vitamin C serum that delivers advanced environmental protection and improves the appearance of fine lines, wrinkles, and loss of firmness. This patented formula combines 15% pure vitamin C (L-ascorbic acid), 1% vitamin E (alpha-tocopherol), and 0.5% ferulic acid to neutralize free radicals and enhance antioxidant benefits. Once absorbed, this serum remains effective for a minimum of 72 hours, revealing brighter, more youthful-looking skin.",
       tags: ["Fine lines", "Wrinkles", "Collagen", "Hydration"],
@@ -436,6 +469,9 @@ export const TREATMENT_CATALOG: CatalogTreatment[] = [
       id: "sofwave",
       brand: "Sofwave",
       name: "Sofwave™ Skin Tightening",
+      isPrescription: false,
+      productClass: "energy_device",
+      publicDisplayName: "Sofwave Skin Tightening",
       description:
         "Experience the next generation of non-invasive skin tightening with Sofwave™. This FDA-cleared treatment uses proprietary Synchronous Ultrasound Parallel Beam (SUPERB™) technology to stimulate the production of new collagen and elastin. By heating the mid-dermis at the precise depth and temperature, Sofwave™ effectively lifts the eyebrows, neck, and submental area while smoothing fine lines and wrinkles. Results are visible after just one session with no downtime, making it the perfect 'lunchtime' lift for a refreshed, youthful appearance.",
       durationMinutes: 45,
@@ -469,6 +505,9 @@ export const TREATMENT_CATALOG: CatalogTreatment[] = [
       id: "cynosure-age-spot",
       brand: "Cynosure",
       name: "Age Spot Removal",
+      isPrescription: false,
+      productClass: "laser",
+      publicDisplayName: "Age Spot Removal",
       // TODO: spec description was blank — using placeholder. Update when Sety provides copy.
       description:
         "Targeted laser treatment for age spots, sun damage, broken capillaries and rosacea redness. Delivers visible improvement in pigmentation and vascular concerns with minimal downtime.",
@@ -497,6 +536,9 @@ export const TREATMENT_CATALOG: CatalogTreatment[] = [
       id: "restylane-lyft",
       brand: "Galderma",
       name: "Restylane Lyft",
+      isPrescription: true,
+      productClass: "injectables_filler",
+      publicDisplayName: "Dermal filler consultation",
       description:
         "Lift, contour, and redefine your look with Restylane Lyft. As the first and only FDA-approved hyaluronic acid filler for both the face and hands, Lyft restores lost volume to your cheeks and smooths away smile lines for a subtle, natural-looking lift. Achieve a smoother, firmer, and more youthful appearance in a single treatment, with results that are both immediate and long-lasting.",
       durationMinutes: 30,
