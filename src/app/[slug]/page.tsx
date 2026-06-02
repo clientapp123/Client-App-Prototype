@@ -149,6 +149,11 @@ export default async function MerchantHome({
             cashName={merchant.branding.cashName}
             brandColor={merchant.branding.brandColor}
             clinicName={merchant.name}
+            voiceNoteUrl={
+              merchant.slug === "pearlmedispa"
+                ? "/audio/birthday-pearlmedispa.m4a"
+                : undefined
+            }
           />
         </section>
       ) : null}
