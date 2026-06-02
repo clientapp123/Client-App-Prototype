@@ -148,6 +148,7 @@ export default async function MerchantHome({
             name={firstName}
             cashName={merchant.branding.cashName}
             brandColor={merchant.branding.brandColor}
+            clinicName={merchant.name}
           />
         </section>
       ) : null}
