@@ -143,7 +143,7 @@ export default async function ClinicDashboard({
         {/* Greeting + Scan QR */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0">
-            <h1 className="font-display text-[24px] sm:text-[30px] leading-none tracking-[-0.03em] truncate">
+            <h1 className="font-display text-[24px] sm:text-[30px] leading-[1.1] tracking-[-0.03em] break-words">
               Hello {merchant.name} <span aria-hidden>👋</span>
             </h1>
             <p className="text-[13px] text-[var(--text-muted)] mt-2 tracking-tight">

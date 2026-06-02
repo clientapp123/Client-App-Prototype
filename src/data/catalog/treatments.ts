@@ -39,7 +39,7 @@ export const TREATMENT_CATALOG: CatalogTreatment[] = [
           { name: "Premium Hydrafacial", priceAud: 275 },
         ],
       },
-      image: IMG(1),
+      image: "/aesthetic/2.webp",
       provider: "Dr. Jane Doe",
       instructions: {
         before:
@@ -88,7 +88,7 @@ export const TREATMENT_CATALOG: CatalogTreatment[] = [
           { name: "8 Sessions", priceAud: 5600, savingsLabel: "save $400" },
         ],
       },
-      image: IMG(3),
+      image: "/aesthetic/9.webp",
       provider: "Dr. Jane Doe",
       instructions: {
         before:
@@ -138,7 +138,7 @@ export const TREATMENT_CATALOG: CatalogTreatment[] = [
           { name: "All Areas", priceAud: 4400, savingsLabel: "save $700" },
         ],
       },
-      image: IMG(2),
+      image: "/aesthetic/6.webp",
       provider: "Dr. Jane Doe",
       instructions: {
         before:
@@ -194,7 +194,7 @@ export const TREATMENT_CATALOG: CatalogTreatment[] = [
           { name: "Juvederm Ultra (1ML)", priceAud: 650 },
         ],
       },
-      image: IMG(4),
+      image: "/aesthetic/4.webp",
       provider: "Dr. Jane Doe",
       instructions: {
         before:
@@ -232,7 +232,7 @@ export const TREATMENT_CATALOG: CatalogTreatment[] = [
           { quantity: 30, priceAud: 600 },
         ],
       },
-      image: IMG(7),
+      image: "/aesthetic/1.webp",
       provider: "Dr. Jane Doe",
       instructions: {
         before:
@@ -260,7 +260,7 @@ export const TREATMENT_CATALOG: CatalogTreatment[] = [
       tags: ["Hydration", "Texture"],
       unitType: "Vial",
       pricing: { kind: "single", priceAud: 58 },
-      image: IMG(5),
+      image: "/aesthetic/8.webp",
       instructions: {
         before:
           "Wet your face with lukewarm water, gently massage one pump of cleanser onto the skin, and rinse thoroughly. Use twice daily for clean, healthy skin.",
@@ -308,7 +308,7 @@ export const TREATMENT_CATALOG: CatalogTreatment[] = [
           { name: "5 Sessions", priceAud: 1600 },
         ],
       },
-      image: IMG(14),
+      image: "/aesthetic/3.webp",
       provider: "Dr. Jane Doe",
       instructions: {
         before:
@@ -359,7 +359,7 @@ export const TREATMENT_CATALOG: CatalogTreatment[] = [
           { name: "5 Sessions", priceAud: 4500 },
         ],
       },
-      image: IMG(15),
+      image: "/aesthetic/9.webp",
       provider: "Dr. Jane Doe",
       instructions: {
         before:
@@ -396,7 +396,7 @@ export const TREATMENT_CATALOG: CatalogTreatment[] = [
           { name: "6 Sessions", priceAud: 1375 },
         ],
       },
-      image: IMG(13),
+      image: "/aesthetic/4.webp",
       provider: "Dr. Jane Doe",
       instructions: {
         before:
@@ -432,7 +432,7 @@ export const TREATMENT_CATALOG: CatalogTreatment[] = [
           { name: "4 Sessions", priceAud: 4000 },
         ],
       },
-      image: IMG(11),
+      image: "/aesthetic/5.webp",
       provider: "Dr. Jane Doe",
       instructions: {
         before:
@@ -461,7 +461,7 @@ export const TREATMENT_CATALOG: CatalogTreatment[] = [
       tags: ["Fine lines", "Wrinkles", "Collagen", "Hydration"],
       unitType: "Unit",
       pricing: { kind: "single", priceAud: 182 },
-      image: IMG(6),
+      image: "/aesthetic/8.webp",
       clientResults: [],
       requiresConsultation: false,
     },
@@ -491,7 +491,7 @@ export const TREATMENT_CATALOG: CatalogTreatment[] = [
           { name: "Lower Face & Neck", priceAud: 2250 },
         ],
       },
-      image: IMG(8),
+      image: "/aesthetic/3.webp",
       provider: "Dr. Jane Doe",
       instructions: {
         before:
@@ -522,7 +522,7 @@ export const TREATMENT_CATALOG: CatalogTreatment[] = [
       unitType: "Session",
       // TODO: spec listed "In Variations" but no prices. Using single placeholder. Update when supplied.
       pricing: { kind: "single", priceAud: 0 },
-      image: IMG(10),
+      image: "/aesthetic/1.webp",
       provider: "Dr. Jane Doe",
       instructions: {
         before:
@@ -560,7 +560,7 @@ export const TREATMENT_CATALOG: CatalogTreatment[] = [
           { name: "Lift & Define · 3 Syringes", priceAud: 2250, savingsLabel: "save $300" },
         ],
       },
-      image: IMG(12),
+      image: "/aesthetic/4.webp",
       provider: "Dr. Jane Doe",
       instructions: {
         before:
