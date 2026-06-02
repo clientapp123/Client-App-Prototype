@@ -61,7 +61,7 @@ export const TREATMENT_CATALOG: CatalogTreatment[] = [
       convertibleToCashAud: 15,
       discountPercent: 15,
       includedProductId: "hydrafacial",
-      cover: IMG(1),
+      cover: "/aesthetic/2.webp",
     },
   },
 
@@ -110,7 +110,7 @@ export const TREATMENT_CATALOG: CatalogTreatment[] = [
       convertibleToCashAud: 15,
       discountPercent: 100,
       includedProductId: "emsculpt-neo",
-      cover: IMG(3),
+      cover: "/aesthetic/9.webp",
     },
   },
 
@@ -165,7 +165,7 @@ export const TREATMENT_CATALOG: CatalogTreatment[] = [
       convertibleToCashAud: 15,
       discountPercent: 100,
       includedProductId: "coolsculpting",
-      cover: IMG(2),
+      cover: "/aesthetic/6.webp",
     },
   },
 
@@ -281,7 +281,7 @@ export const TREATMENT_CATALOG: CatalogTreatment[] = [
       convertibleToCashAud: null,
       discountPercent: 100,
       includedProductId: "alastin-cleanser",
-      cover: IMG(5),
+      cover: "/aesthetic/8.webp",
     },
   },
 
@@ -330,7 +330,7 @@ export const TREATMENT_CATALOG: CatalogTreatment[] = [
       convertibleToCashAud: null,
       discountPercent: 30,
       includedProductId: "alma-harmony",
-      cover: IMG(14),
+      cover: "/aesthetic/3.webp",
     },
   },
 
