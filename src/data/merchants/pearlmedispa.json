@@ -16,10 +16,10 @@
     "timezone": "Australia/Brisbane",
     "currency": "AUD",
     "country": "Australia",
-    "address": "22 Homeland Crescent, Brisbane QLD 4500",
-    "postalCode": "4500",
+    "address": "Shop 5, 30 James Street, Fortitude Valley QLD 4006",
+    "postalCode": "4006",
     "phone": "+61 433 933 742",
-    "openingHours": "Mon\u2013Fri 9am\u20136pm \u00b7 Sat 9am\u20132pm",
+    "openingHours": "Mon–Fri 9am–6pm · Sat 9am–2pm",
     "googleReviewUrl": "https://g.page/r/pearlmedispa/review"
   },
   "booking": {
@@ -138,7 +138,7 @@
     },
     {
       "id": "o-glow",
-      "title": "Glow Membership \u2014 first month half-price",
+      "title": "Glow Membership — first month half-price",
       "subtitle": "Try our most popular plan for $124 (was $249)",
       "image": "/offers/glow.jpg",
       "expiresAt": "2026-07-15",
@@ -191,7 +191,7 @@
       "id": "e-booking",
       "title": "Book Your Appointment Today",
       "excerpt": "Ready for professional, personalised skin and cosmetic care? Book online for convenient appointments and quick confirmations.",
-      "body": "Booking with us takes 30 seconds. Pick your treatment, pick your time, and we'll see you soon.\n\nNew client? Start with a complimentary 15-minute skin consultation \u2014 we'll map out a treatment plan tailored to your skin and your goals before you commit to anything.",
+      "body": "Booking with us takes 30 seconds. Pick your treatment, pick your time, and we'll see you soon.\n\nNew client? Start with a complimentary 15-minute skin consultation — we'll map out a treatment plan tailored to your skin and your goals before you commit to anything.",
       "image": "/education/booking.jpg",
       "publishedAt": "2026-05-01"
     }

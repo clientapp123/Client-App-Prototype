@@ -30,8 +30,9 @@ import type {
 const HERO_PHOTO =
   "https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1200&q=80&auto=format&fit=crop";
 const KLARNA_PINK = "#FFA8CD";
+// James Street, Fortitude Valley — Brisbane's premium beauty/medspa precinct
 const MAP_EMBED_SRC =
-  "https://www.openstreetmap.org/export/embed.html?bbox=152.987%2C-27.265%2C153.027%2C-27.245&layer=mapnik&marker=-27.255%2C153.007";
+  "https://www.openstreetmap.org/export/embed.html?bbox=153.0285%2C-27.4625%2C153.0405%2C-27.4545&layer=mapnik&marker=-27.4585%2C153.0345";
 
 export default async function MerchantHome({
   params,
