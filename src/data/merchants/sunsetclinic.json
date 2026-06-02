@@ -10,7 +10,7 @@
     "greetingTextColor": "#231F1C",
     "font": "var(--font-geist-sans)",
     "cashName": "Sunset Credits",
-    "bannerImage": "/merchants/sunsetclinic/banner.jpg"
+    "bannerImage": "/aesthetic/3.webp"
   },
   "business": {
     "timezone": "Australia/Brisbane",
@@ -36,7 +36,7 @@
       "category": "Injectables",
       "description": "0.5ml soft-touch lip filler. Subtle volume, defined border.",
       "price": 420,
-      "image": "/products/lipinfusion.jpg",
+      "image": "/aesthetic/8.webp",
       "durationMinutes": 30
     },
     {
@@ -45,7 +45,7 @@
       "category": "Injectables",
       "description": "Filler-based jawline definition for a sharper, balanced profile.",
       "price": 890,
-      "image": "/products/jawline.jpg",
+      "image": "/aesthetic/4.webp",
       "durationMinutes": 45
     },
     {
@@ -54,7 +54,7 @@
       "category": "Skin",
       "description": "Semi-permanent foundation effect. Even tone for 8–12 weeks.",
       "price": 280,
-      "image": "/products/bbglow.jpg",
+      "image": "/aesthetic/9.webp",
       "durationMinutes": 75
     },
     {
@@ -63,7 +63,7 @@
       "category": "Skin",
       "description": "Exfoliating resurfacing treatment with a calming clay mask finish.",
       "price": 140,
-      "image": "/products/microdermo.jpg",
+      "image": "/aesthetic/6.webp",
       "durationMinutes": 45
     }
   ],
@@ -114,7 +114,7 @@
       "id": "o-firstvisit",
       "title": "First-Visit Bundle",
       "subtitle": "Consultation + facial + LED for $129 (save $90)",
-      "image": "/offers/firstvisit.jpg",
+      "image": "/aesthetic/1.webp",
       "expiresAt": "2026-07-31",
       "ctaLabel": "Book bundle",
       "ctaHref": "/sunsetclinic/booking?offer=o-firstvisit"
@@ -123,7 +123,7 @@
       "id": "o-jaw",
       "title": "Jawline Sculpt — 15% off",
       "subtitle": "Save $134 on your first jawline treatment",
-      "image": "/offers/jaw.jpg",
+      "image": "/aesthetic/5.webp",
       "expiresAt": "2026-06-20",
       "ctaLabel": "Claim",
       "ctaHref": "/sunsetclinic/booking?offer=o-jaw"
@@ -135,7 +135,7 @@
       "title": "Welcome to Sunset",
       "excerpt": "Contemporary aesthetic medicine on the Gold Coast.",
       "body": "Sunset Aesthetic Clinic opened in 2018 with a single goal: deliver the world's best aesthetic treatments in a beachside studio that feels like a retreat. Our team blends medical precision with a relaxed, considered approach.",
-      "image": "/education/sunset-about.jpg",
+      "image": "/aesthetic/2.webp",
       "publishedAt": "2026-02-01"
     },
     {
@@ -143,7 +143,7 @@
       "title": "How to Prepare for Your First Visit",
       "excerpt": "Five small things to do in the 48 hours before your appointment.",
       "body": "Arrive 10 minutes early. Skip alcohol the day before. Bring photos of looks you love (and looks you don't). Wear minimal make-up. Bring a friend if it helps you relax — we love them too.",
-      "image": "/education/prepare.jpg",
+      "image": "/aesthetic/7.webp",
       "publishedAt": "2026-04-10"
     }
   ]

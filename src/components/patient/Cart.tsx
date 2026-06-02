@@ -19,6 +19,7 @@ import {
   Check,
 } from "lucide-react";
 import { formatCurrency } from "@/lib/utils";
+import { SafeImage } from "@/components/patient/SafeImage";
 
 export type CartItem = {
   id: string;
@@ -186,7 +187,7 @@ export function CartContents({
   }
 
   return (
-    <div className="px-5 pt-2 pb-40 flex flex-col gap-3">
+    <div className="pt-2 pb-8 flex flex-col gap-3 px-5">
       {items.map((it) => (
         <article
           key={it.id}
@@ -197,8 +198,7 @@ export function CartContents({
             style={{ background: "var(--sand)" }}
           >
             {it.image ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
+              <SafeImage
                 src={it.image}
                 alt={it.name}
                 className="absolute inset-0 w-full h-full object-cover"
@@ -257,11 +257,11 @@ export function CartContents({
         </div>
       </div>
 
-      {/* Sticky checkout bar */}
-      <div className="fixed bottom-[72px] left-1/2 -translate-x-1/2 w-full max-w-[430px] px-5 pb-2 z-20">
+      {/* Sticky checkout bar — sits above the bottom nav */}
+      <div className="sticky bottom-0 z-20 -mx-5 mt-2 bg-[var(--surface)] border-t border-[var(--border)] px-5 pt-3 pb-[max(env(safe-area-inset-bottom),0.75rem)]">
         <Link
           href={`/${slug}/checkout`}
-          className="h-14 rounded-full flex items-center justify-between px-6 text-[15px] font-semibold tracking-tight text-[var(--brand-fg)] shadow-[0_12px_30px_-10px_rgba(61,31,46,0.5)] active:scale-[0.98] transition"
+          className="h-14 rounded-full flex items-center justify-between px-6 text-[15px] font-semibold tracking-tight text-[var(--brand-fg)] active:scale-[0.98] transition"
           style={{ background: brandColor }}
         >
           <span>Checkout</span>

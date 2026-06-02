@@ -2,11 +2,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   ArrowUpRight,
+  CalendarCheck,
   Clock,
   Gift,
   Lock,
   MapPin,
+  MessageCircle,
   Phone,
+  Sparkles,
   Stethoscope,
 } from "lucide-react";
 import { getMerchant } from "@/data/merchants";
@@ -19,6 +22,7 @@ import {
 } from "@/lib/catalog";
 import { BirthdayGift } from "@/components/patient/BirthdayGift";
 import { CartBadge } from "@/components/patient/Cart";
+import { SafeImage } from "@/components/patient/SafeImage";
 import type {
   CatalogProduct,
   CatalogReward,
@@ -26,13 +30,55 @@ import type {
   Merchant,
 } from "@/lib/types";
 
-// ── Unsplash photos (clinic + treatment imagery) ───────────────────────────
-const HERO_PHOTO =
-  "https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1200&q=80&auto=format&fit=crop";
+// ── Local clinic + treatment imagery (TGA-safe) ────────────────────────────
+const HERO_PHOTO = "/aesthetic/7.webp";
 const KLARNA_PINK = "#FFA8CD";
 // James Street, Fortitude Valley — Brisbane's premium beauty/medspa precinct
 const MAP_EMBED_SRC =
   "https://www.openstreetmap.org/export/embed.html?bbox=153.0285%2C-27.4625%2C153.0405%2C-27.4545&layer=mapnik&marker=-27.4585%2C153.0345";
+
+// ── Conversion helpers ──────────────────────────────────────────────────────
+
+/**
+ * Points a member earns by booking/buying this product, used for the loyalty
+ * nudge under each card. Prefers the threshold of an attached reward, else
+ * derives a sensible figure from the lowest price.
+ */
+function pointsForProduct(
+  product: CatalogProduct,
+  rewards: CatalogReward[]
+): number {
+  const linked = rewards.find((r) => r.includedProductId === product.id);
+  if (linked) return linked.unlocksAtPoints;
+  const lowest = lowestPriceAud(product.pricing);
+  return Math.max(50, Math.round(lowest / 10 / 10) * 10);
+}
+
+/**
+ * Believable, demo "amount saved this year" derived from tier + points so the
+ * anti-churn strip feels personal without inventing a transaction history.
+ */
+function savedThisYear(client: Client): number {
+  const tierBase: Record<string, number> = {
+    Bronze: 0,
+    Silver: 180,
+    Gold: 420,
+    Platinum: 760,
+  };
+  const base = tierBase[client.tier] ?? 0;
+  // every ~50 points roughly maps to a $10 reward redemption
+  const fromPoints = Math.round((client.pointsBalance / 50) * 10);
+  return base + fromPoints;
+}
+
+/** Stable "social proof" booking count for a product (demo, deterministic). */
+function bookingsThisMonth(productId: string): number {
+  let hash = 0;
+  for (let i = 0; i < productId.length; i++) {
+    hash = (hash * 31 + productId.charCodeAt(i)) % 1000;
+  }
+  return 80 + (hash % 220); // 80–299
+}
 
 export default async function MerchantHome({
   params,
@@ -64,6 +110,14 @@ export default async function MerchantHome({
 
   const rewards: CatalogReward[] = merchant.catalogRewards ?? [];
 
+  // AI "Recommended for you" — TGA-safe, non-prescription products the viewer
+  // hasn't recently viewed. Curated, deterministic, capped at 3.
+  const recommended = catalog
+    .filter(
+      (p) => !p.isPrescription && !recentlyViewedIds.includes(p.id)
+    )
+    .slice(0, 3);
+
   const pointsBalance = client?.pointsBalance ?? 0;
   const hasUnlockedReward = rewards.some(
     (r) => pointsBalance >= r.unlocksAtPoints
@@ -82,6 +136,11 @@ export default async function MerchantHome({
         hasUnlockedReward={hasUnlockedReward}
       />
 
+      {/* ── 1b. ANTI-CHURN SAVINGS STRIP (logged-in) ────────────── */}
+      {client ? (
+        <SavingsStrip merchant={merchant} client={client} />
+      ) : null}
+
       {/* ── 2. BIRTHDAY GIFT ────────────────────────────────────── */}
       {showBirthday && firstName ? (
         <section className="px-5 mt-6">
@@ -93,7 +152,44 @@ export default async function MerchantHome({
         </section>
       ) : null}
 
-      {/* ── 3. RECENTLY VIEWED ──────────────────────────────────── */}
+      {/* ── 3. RECOMMENDED FOR YOU (AI / curated) ───────────────── */}
+      {recommended.length > 0 ? (
+        <section className="px-5 mt-9">
+          <header className="flex items-end justify-between mb-1">
+            <h2 className="text-[20px] font-semibold tracking-tight flex items-center gap-1.5">
+              <Sparkles
+                className="size-4"
+                strokeWidth={2}
+                style={{ color: merchant.branding.brandColor }}
+              />
+              Recommended for you
+            </h2>
+            <Link
+              href={`/${merchant.slug}/shop`}
+              className="text-[12px] font-medium text-[var(--text-muted)] flex items-center gap-1"
+            >
+              See all <ArrowUpRight className="size-3" />
+            </Link>
+          </header>
+          <p className="text-[11.5px] text-[var(--text-muted)] mb-4">
+            Personalised by our team
+          </p>
+          <div className="grid grid-cols-2 gap-3">
+            {recommended.map((p, i) => (
+              <ProductCard
+                key={p.id}
+                product={p}
+                client={client}
+                merchant={merchant}
+                rewards={rewards}
+                nudge={i % 2 === 0 ? "social" : "points"}
+              />
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      {/* ── 4. RECENTLY VIEWED ──────────────────────────────────── */}
       {recentlyViewed.length > 0 ? (
         <section className="px-5 mt-9">
           <header className="flex items-end justify-between mb-4">
@@ -108,12 +204,14 @@ export default async function MerchantHome({
             </Link>
           </header>
           <div className="grid grid-cols-2 gap-3">
-            {recentlyViewed.map((p) => (
+            {recentlyViewed.map((p, i) => (
               <ProductCard
                 key={p.id}
                 product={p}
                 client={client}
                 merchant={merchant}
+                rewards={rewards}
+                nudge={i % 2 === 0 ? "social" : "points"}
               />
             ))}
           </div>
@@ -170,10 +268,10 @@ export default async function MerchantHome({
             </span>
             <div className="flex-1 min-w-0">
               <p className="text-[14px] font-semibold leading-tight tracking-tight">
-                Treat today. Pay later. Earn rewards.
+                Split a treatment into easy monthly payments
               </p>
               <p className="text-[11.5px] text-[var(--text-muted)] mt-1 leading-snug">
-                Make monthly payments with no late fees
+                From ~$300/month instead of $3,000 upfront · no late fees
               </p>
             </div>
             <ArrowUpRight className="size-4 text-[var(--text-muted)] shrink-0" />
@@ -239,14 +337,34 @@ export default async function MerchantHome({
               />
               <span>{merchant.business.openingHours}</span>
             </div>
-            <a
-              href={`tel:${merchant.business.phone.replace(/\s+/g, "")}`}
+            {/* Primary: book online — works at 11pm when the clinic is closed */}
+            <Link
+              href={`/${merchant.slug}/booking`}
               className="mt-2 h-12 rounded-full flex items-center justify-center gap-2 text-[14px] font-semibold text-[var(--brand-fg)] tracking-tight active:scale-[0.98] transition"
               style={{ background: merchant.branding.brandColor }}
             >
-              <Phone className="size-4" strokeWidth={2} />
-              Call now
-            </a>
+              <CalendarCheck className="size-4" strokeWidth={2} />
+              Book online
+            </Link>
+            {/* Secondary: call or message — after-hours fallbacks */}
+            <div className="grid grid-cols-2 gap-2.5">
+              <a
+                href={`tel:${merchant.business.phone.replace(/\s+/g, "")}`}
+                className="h-11 rounded-full border border-[var(--border)] bg-[var(--surface)] flex items-center justify-center gap-2 text-[13px] font-semibold tracking-tight active:scale-[0.98] transition"
+                style={{ color: merchant.branding.brandColor }}
+              >
+                <Phone className="size-4" strokeWidth={2} />
+                Call
+              </a>
+              <a
+                href={`sms:${merchant.business.phone.replace(/\s+/g, "")}`}
+                className="h-11 rounded-full border border-[var(--border)] bg-[var(--surface)] flex items-center justify-center gap-2 text-[13px] font-semibold tracking-tight active:scale-[0.98] transition"
+                style={{ color: merchant.branding.brandColor }}
+              >
+                <MessageCircle className="size-4" strokeWidth={2} />
+                Message us
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -274,7 +392,7 @@ function Hero({
         {/* Photo */}
         <div className="relative aspect-[4/5]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <SafeImage
             src={HERO_PHOTO}
             alt={`${merchant.name} clinic interior`}
             className="absolute inset-0 w-full h-full object-cover"
@@ -377,16 +495,37 @@ function Hero({
             ) : (
               <Link
                 href={`/${merchant.slug}/login`}
-                className="flex items-center justify-between h-12 px-5 rounded-full bg-white shadow-[0_8px_24px_-8px_rgba(0,0,0,0.3)] active:scale-[0.99] transition"
+                className="flex items-center justify-between gap-3 h-14 pl-3 pr-4 rounded-[20px] bg-white shadow-[0_8px_24px_-8px_rgba(0,0,0,0.3)] active:scale-[0.99] transition"
               >
-                <span className="text-[13px] font-semibold tracking-tight">
-                  Sign in to view your {merchant.branding.cashName}
+                <div className="flex items-center gap-3 min-w-0">
+                  <span
+                    className="size-9 rounded-full flex items-center justify-center shrink-0"
+                    style={{
+                      background: `${merchant.branding.brandColor}1f`,
+                      color: merchant.branding.brandColor,
+                    }}
+                  >
+                    <Gift className="size-4" strokeWidth={2} />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-[13px] font-semibold leading-tight tracking-tight">
+                      You may have{" "}
+                      <span style={{ color: merchant.branding.brandColor }}>
+                        {merchant.branding.cashName}
+                      </span>{" "}
+                      waiting
+                    </p>
+                    <p className="text-[11px] text-[var(--text-muted)] leading-tight mt-0.5">
+                      Join free — get 100 points toward your first treatment
+                    </p>
+                  </div>
+                </div>
+                <span
+                  className="text-[12px] font-semibold tracking-tight px-3 h-9 rounded-full flex items-center shrink-0 text-[var(--brand-fg)]"
+                  style={{ background: merchant.branding.brandColor }}
+                >
+                  Claim
                 </span>
-                <ArrowUpRight
-                  className="size-4"
-                  strokeWidth={2}
-                  style={{ color: merchant.branding.brandColor }}
-                />
               </Link>
             )}
           </div>
@@ -403,14 +542,25 @@ function ProductCard({
   product,
   client,
   merchant,
+  rewards = [],
+  nudge,
 }: {
   product: CatalogProduct;
   client: Client | null;
   merchant: Merchant;
+  rewards?: CatalogReward[];
+  nudge?: "social" | "points";
 }) {
   const eligible = isEligibleForProduct(client, product);
   const view = getPublicProductView(product, eligible);
   const lowest = lowestPriceAud(product.pricing);
+  const points = pointsForProduct(product, rewards);
+  const nudgeText =
+    nudge === "social"
+      ? `${bookingsThisMonth(product.id)} booked this month`
+      : nudge === "points"
+        ? `Earn ${points} points`
+        : null;
 
   return (
     <Link
@@ -426,8 +576,7 @@ function ProductCard({
         }}
       >
         {view.showImage && product.image ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
+          <SafeImage
             src={product.image}
             alt={view.displayName}
             className="absolute inset-0 w-full h-full object-cover"
@@ -460,8 +609,72 @@ function ProductCard({
             ? `From ${formatCurrency(lowest, merchant.business.currency)}`
             : "Book consultation"}
         </p>
+        {nudgeText ? (
+          <p
+            className="text-[11px] font-semibold tracking-tight mt-0.5 flex items-center gap-1"
+            style={{ color: merchant.branding.brandColor }}
+          >
+            {nudge === "points" ? (
+              <Gift className="size-3" strokeWidth={2.2} />
+            ) : (
+              <Sparkles className="size-3" strokeWidth={2.2} />
+            )}
+            {nudgeText}
+          </p>
+        ) : null}
       </div>
     </Link>
+  );
+}
+
+// ───────────────────────────────────────────────────────────────
+// Savings strip (anti-churn, logged-in)
+// ───────────────────────────────────────────────────────────────
+function SavingsStrip({
+  merchant,
+  client,
+}: {
+  merchant: Merchant;
+  client: Client;
+}) {
+  const saved = savedThisYear(client);
+  const savedLabel = formatCurrency(saved, merchant.business.currency);
+  return (
+    <section className="px-5 mt-5">
+      <Link
+        href={`/${merchant.slug}/rewards`}
+        className="flex items-center gap-3 rounded-2xl px-4 py-3 active:scale-[0.99] transition"
+        style={{
+          background: "var(--blush)",
+          border: `1px solid ${merchant.branding.brandColor}26`,
+        }}
+      >
+        <span
+          className="size-9 rounded-full flex items-center justify-center shrink-0"
+          style={{
+            background: "var(--surface)",
+            color: merchant.branding.brandColor,
+          }}
+        >
+          <Sparkles className="size-4" strokeWidth={2} />
+        </span>
+        <p className="text-[13px] leading-snug tracking-tight flex-1 min-w-0">
+          You&apos;ve saved{" "}
+          <span
+            className="font-bold"
+            style={{ color: merchant.branding.brandColor }}
+          >
+            {savedLabel}
+          </span>{" "}
+          with {merchant.branding.cashName} this year
+        </p>
+        <ArrowUpRight
+          className="size-4 shrink-0"
+          strokeWidth={2}
+          style={{ color: merchant.branding.brandColor }}
+        />
+      </Link>
+    </section>
   );
 }
 
@@ -503,8 +716,7 @@ function RewardCard({
         }}
       >
         {includedProduct && eligibleForIncluded ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
+          <SafeImage
             src={reward.cover}
             alt={displayName}
             className="absolute inset-0 w-full h-full object-cover"
@@ -561,7 +773,6 @@ function ArticleCard({
   slug: string;
   brandColor: string;
 }) {
-  const isExternal = post.image.startsWith("http");
   return (
     <Link
       href={`/${slug}/education/${post.id}`}
@@ -573,9 +784,8 @@ function ArticleCard({
           background: `linear-gradient(135deg, ${brandColor}1a 0%, ${brandColor}3a 100%)`,
         }}
       >
-        {isExternal ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
+        {post.image ? (
+          <SafeImage
             src={post.image}
             alt={post.title}
             className="absolute inset-0 w-full h-full object-cover"

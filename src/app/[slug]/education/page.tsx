@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Stethoscope } from "lucide-react";
 import { getMerchant } from "@/data/merchants";
 import { TopBar } from "@/components/patient/TopBar";
 import { genericiseTgaCopy } from "@/lib/utils";
@@ -51,6 +52,41 @@ export default async function EducationPage({ params }: { params: Promise<{ slug
               </div>
             </Link>
           ))}
+        </div>
+
+        {/* TGA-compliant consult CTA — never names a prescription treatment */}
+        <div
+          className="rounded-[24px] p-6 flex flex-col gap-4 mt-2"
+          style={{
+            background: `linear-gradient(160deg, ${merchant.branding.brandColor}14 0%, ${merchant.branding.brandColor}28 100%)`,
+            border: `1px solid ${merchant.branding.brandColor}26`,
+          }}
+        >
+          <span
+            className="size-11 rounded-full flex items-center justify-center"
+            style={{
+              background: "var(--surface)",
+              color: merchant.branding.brandColor,
+            }}
+          >
+            <Stethoscope className="size-5" strokeWidth={1.8} />
+          </span>
+          <div>
+            <p className="text-[17px] font-semibold tracking-tight leading-snug">
+              Want tailored advice?
+            </p>
+            <p className="text-[13.5px] text-[var(--text-soft)] leading-relaxed mt-1.5">
+              Book a consultation with our medical team to talk through your
+              goals.
+            </p>
+          </div>
+          <Link
+            href={`/${merchant.slug}/booking?service=consult`}
+            className="h-12 rounded-full flex items-center justify-center text-[14px] font-semibold tracking-tight text-[var(--brand-fg)] active:scale-[0.98] transition"
+            style={{ background: merchant.branding.brandColor }}
+          >
+            Book a consultation
+          </Link>
         </div>
       </div>
     </>

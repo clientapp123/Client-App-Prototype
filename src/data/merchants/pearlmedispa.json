@@ -10,7 +10,7 @@
     "greetingTextColor": "#FFFFFF",
     "font": "var(--font-geist-sans)",
     "cashName": "Pearl Cash",
-    "bannerImage": "/merchants/pearlmedispa/banner.jpg"
+    "bannerImage": "/aesthetic/7.webp"
   },
   "business": {
     "timezone": "Australia/Brisbane",
@@ -122,7 +122,7 @@
       "id": "o-spring",
       "title": "Spring Skin Refresh",
       "subtitle": "Bundle: HydraFacial + LED for $249 (save $90)",
-      "image": "/offers/spring.jpg",
+      "image": "/aesthetic/1.webp",
       "expiresAt": "2026-06-30",
       "ctaLabel": "Claim offer",
       "ctaHref": "/pearlmedispa/booking?offer=o-spring"
@@ -131,7 +131,7 @@
       "id": "o-refer",
       "title": "Refer a friend",
       "subtitle": "Give them $50, get $50 in Pearl Cash",
-      "image": "/offers/refer.jpg",
+      "image": "/aesthetic/8.webp",
       "expiresAt": "2026-12-31",
       "ctaLabel": "Refer now",
       "ctaHref": "/pearlmedispa/account?ref=share"
@@ -140,7 +140,7 @@
       "id": "o-glow",
       "title": "Glow Membership — first month half-price",
       "subtitle": "Try our most popular plan for $124 (was $249)",
-      "image": "/offers/glow.jpg",
+      "image": "/aesthetic/5.webp",
       "expiresAt": "2026-07-15",
       "ctaLabel": "Start trial",
       "ctaHref": "/pearlmedispa/memberships#m-glow"
@@ -152,7 +152,7 @@
       "title": "What to expect from a skin consultation. Is it painful?",
       "excerpt": "A walk-through of your first 30 minutes at Pearl Medispa — skin scan, conversation, and the plan we build for you.",
       "body": "Your first skin consultation at Pearl Medispa is 30 minutes, free, and pressure-free. We start with a guided skin scan, talk through what you've tried, what you'd change if you could, and what you'd absolutely keep. Then our medical team maps out a treatment plan that respects your timeline and your budget.\n\nThere's no obligation to book anything afterwards. Many of our regulars first walked through the door for the consultation alone, then chose what suited them after a few days of thinking.\n\nThe scan itself is painless — a soft-lit camera and a short questionnaire — but the most useful 30 minutes you can spend on your skin this year.",
-      "image": "https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1200&q=80&auto=format&fit=crop",
+      "image": "/aesthetic/9.webp",
       "publishedAt": "2026-05-20"
     },
     {
@@ -160,7 +160,7 @@
       "title": "Real people. Real results. What our laser facials achieve.",
       "excerpt": "Pigmentation, fine lines, sun damage — what a course of non-invasive laser facials can realistically change.",
       "body": "Laser facials are the workhorse of modern skin treatment. Non-invasive, no needles, no downtime — and over a course of three to five sessions, genuinely transformative for pigmentation, texture, fine lines, and post-sun damage.\n\nWhat to expect: a warm tingle (not a burn), about 45 minutes on the bed, mild pinkness for an hour after. Then go to dinner. The results compound — most of our clients see the biggest shift between sessions two and three, then it stabilises into glowing, even-toned skin that holds for months.\n\nWe use medical-grade Alma and Cutera platforms. Both are gentle enough for sensitive skin and powerful enough to do real work.",
-      "image": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1200&q=80&auto=format&fit=crop",
+      "image": "/aesthetic/3.webp",
       "publishedAt": "2026-05-10"
     },
     {
@@ -168,7 +168,7 @@
       "title": "Hydrafacial: the science behind that post-glow look.",
       "excerpt": "Why everyone's skin looks airbrushed after a Hydrafacial — and how long the glow actually lasts.",
       "body": "The Hydrafacial is the most popular treatment we run, and there's a reason. In 45 minutes it cleanses, exfoliates, extracts and hydrates — all in one device, all in one session. The 'wow' factor most clients feel immediately afterwards is not marketing: it's the combination of suction-based pore decongestion plus a multi-step infusion of hyaluronic acid, antioxidants and peptides.\n\nThe glow holds for around 5–7 days at its peak, but the deeper skin-quality benefits — clearer pores, smoother texture, better tolerance to active skincare — accumulate. Monthly Hydrafacials are a sweet spot for clients who want consistent, low-effort skin health.\n\nNo downtime. Wear makeup tomorrow. Or don't.",
-      "image": "https://images.unsplash.com/photo-1612817288484-6f916006741a?w=1200&q=80&auto=format&fit=crop",
+      "image": "/aesthetic/2.webp",
       "publishedAt": "2026-04-28"
     },
     {
@@ -176,7 +176,7 @@
       "title": "About Pearl Medispa",
       "excerpt": "Doctor-led cosmetic, laser, and skin clinic in Brisbane delivering personalised, results-driven care since 2006.",
       "body": "Pearl Medispa was founded with one principle: cosmetic medicine should be safe, evidence-based, and delivered by qualified medical professionals. Our team combines experienced doctors and registered nurses with the latest medical-grade technology to create natural, refined results tailored to each client.\n\nWe don't believe in 'one-size-fits-all' treatments. Every plan starts with a thorough consultation, an honest conversation about your goals, and a treatment strategy designed around your face, your skin, and your lifestyle.",
-      "image": "/education/about.jpg",
+      "image": "/aesthetic/4.webp",
       "publishedAt": "2026-01-15"
     },
     {
@@ -184,7 +184,7 @@
       "title": "Anti-Wrinkle Aftercare: The First 24 Hours",
       "excerpt": "What to do (and not do) in the first day after your anti-wrinkle treatment to get the best results.",
       "body": "Anti-wrinkle injections start working within 2-3 days and reach full effect at 14 days. The first 24 hours matter most for settlement.\n\n**Do:**\n- Stay upright for 4 hours\n- Make natural facial expressions (frown, smile, raise eyebrows) for 1 hour\n- Drink plenty of water\n\n**Avoid:**\n- Lying down, exercise, or heat (saunas, hot showers)\n- Rubbing or massaging the treated area\n- Alcohol for 24 hours\n- Make-up application for 4 hours",
-      "image": "/education/aftercare.jpg",
+      "image": "/aesthetic/5.webp",
       "publishedAt": "2026-03-22"
     },
     {
@@ -192,7 +192,7 @@
       "title": "Book Your Appointment Today",
       "excerpt": "Ready for professional, personalised skin and cosmetic care? Book online for convenient appointments and quick confirmations.",
       "body": "Booking with us takes 30 seconds. Pick your treatment, pick your time, and we'll see you soon.\n\nNew client? Start with a complimentary 15-minute skin consultation — we'll map out a treatment plan tailored to your skin and your goals before you commit to anything.",
-      "image": "/education/booking.jpg",
+      "image": "/aesthetic/6.webp",
       "publishedAt": "2026-05-01"
     }
   ],

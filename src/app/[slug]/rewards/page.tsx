@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Gift, Lock, Share2, Star, QrCode, ChevronRight } from "lucide-react";
+import { ArrowLeft, Gift, Lock, Share2, QrCode, ChevronRight, Sparkles } from "lucide-react";
+import { SafeImage } from "@/components/patient/SafeImage";
 import { getMerchant } from "@/data/merchants";
 import { formatCurrency } from "@/lib/utils";
 import { getCurrentClient } from "@/lib/auth";
@@ -107,6 +108,44 @@ export default async function RewardsPage({
         </div>
       </section>
 
+      {/* Signed-out: attainable, open-loop framing (not a locked door) */}
+      {!client ? (
+        <section className="px-5 mt-5">
+          <Link
+            href={`/${merchant.slug}/login`}
+            className="flex items-center gap-3 rounded-2xl px-4 py-3.5 active:scale-[0.99] transition"
+            style={{
+              background: "var(--blush)",
+              border: `1px solid ${merchant.branding.brandColor}26`,
+            }}
+          >
+            <span
+              className="size-10 rounded-full flex items-center justify-center shrink-0"
+              style={{
+                background: "var(--surface)",
+                color: merchant.branding.brandColor,
+              }}
+            >
+              <Sparkles className="size-5" strokeWidth={1.9} />
+            </span>
+            <div className="flex-1 min-w-0">
+              <p className="text-[14px] font-semibold leading-tight tracking-tight">
+                Sign in — you may already have points waiting
+              </p>
+              <p className="text-[12px] text-[var(--text-muted)] mt-0.5 leading-snug">
+                These rewards are within reach. Claim yours.
+              </p>
+            </div>
+            <span
+              className="text-[12px] font-semibold tracking-tight px-3 h-9 rounded-full flex items-center shrink-0 text-[var(--brand-fg)]"
+              style={{ background: merchant.branding.brandColor }}
+            >
+              Sign in
+            </span>
+          </Link>
+        </section>
+      ) : null}
+
       {/* Unlocked rewards */}
       {unlocked.length > 0 ? (
         <section className="mt-9">
@@ -138,10 +177,12 @@ export default async function RewardsPage({
         <section className="mt-9">
           <header className="px-5 mb-4">
             <h2 className="text-[20px] font-semibold tracking-tight">
-              Coming soon
+              {client ? "Almost yours" : "Within reach"}
             </h2>
             <p className="text-[12.5px] text-[var(--text-muted)] mt-1">
-              Earn points on every visit
+              {client
+                ? "A few more points and these are yours"
+                : "Sign in and start earning toward these"}
             </p>
           </header>
           <div className="px-5 grid grid-cols-1 gap-3">
@@ -305,8 +346,7 @@ function RewardListItem({
         }}
       >
         {showImage ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
+          <SafeImage
             src={reward.cover}
             alt={displayName}
             className="absolute inset-0 w-full h-full object-cover"

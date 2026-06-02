@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { CreditCard, Check, ShieldCheck, Sparkles } from "lucide-react";
 import { useCart } from "@/components/patient/Cart";
+import { SafeImage } from "@/components/patient/SafeImage";
 import { formatCurrency } from "@/lib/utils";
 
 const KLARNA_PINK = "#FFB3C7";
@@ -87,7 +88,7 @@ export function CheckoutFlow({
   }
 
   return (
-    <div className="px-5 pt-2 pb-44 flex flex-col gap-6">
+    <div className="px-5 pt-2 pb-8 flex flex-col gap-6">
       {/* Order summary */}
       <section>
         <p className="label text-[var(--text-muted)] mb-3">Order summary</p>
@@ -99,8 +100,7 @@ export function CheckoutFlow({
                 style={{ background: "var(--sand)" }}
               >
                 {it.image ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={it.image} alt={it.name} className="absolute inset-0 w-full h-full object-cover" />
+                  <SafeImage src={it.image} alt={it.name} className="absolute inset-0 w-full h-full object-cover" />
                 ) : null}
               </div>
               <div className="flex-1 min-w-0">
@@ -175,12 +175,12 @@ export function CheckoutFlow({
         <ShieldCheck className="size-3.5" strokeWidth={1.7} /> Demo checkout — no real payment is processed.
       </p>
 
-      {/* Sticky pay bar */}
-      <div className="fixed bottom-[72px] left-1/2 -translate-x-1/2 w-full max-w-[430px] px-5 pb-2 z-20">
+      {/* Sticky pay bar — sits above the bottom nav, always tappable */}
+      <div className="sticky bottom-0 z-20 -mx-5 mt-2 bg-[var(--surface)] border-t border-[var(--border)] px-5 pt-3 pb-[max(env(safe-area-inset-bottom),0.75rem)]">
         <button
           onClick={pay}
           disabled={status === "processing"}
-          className="h-14 w-full rounded-full flex items-center justify-center gap-2 text-[15px] font-semibold tracking-tight text-[var(--brand-fg)] shadow-[0_12px_30px_-10px_rgba(61,31,46,0.5)] active:scale-[0.98] transition disabled:opacity-70"
+          className="h-14 w-full rounded-full flex items-center justify-center gap-2 text-[15px] font-semibold tracking-tight text-[var(--brand-fg)] active:scale-[0.98] transition disabled:opacity-70"
           style={{ background: brandColor }}
         >
           {status === "processing"

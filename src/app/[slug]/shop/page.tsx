@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Lock, Stethoscope } from "lucide-react";
+import { SafeImage } from "@/components/patient/SafeImage";
 import { getMerchant } from "@/data/merchants";
 import { TopBar } from "@/components/patient/TopBar";
 import { formatCurrency } from "@/lib/utils";
@@ -78,8 +79,7 @@ export default async function ShopPage({ params }: { params: Promise<{ slug: str
                   }}
                 >
                   {view.showImage && p.image ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
+                    <SafeImage
                       src={p.image}
                       alt={view.displayName}
                       className="absolute inset-0 w-full h-full object-cover"

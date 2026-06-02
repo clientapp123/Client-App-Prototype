@@ -1,0 +1,94 @@
+[
+  {
+    "id": "tom-bronze",
+    "merchantSlug": "sunsetclinic",
+    "name": "Tom Bronze",
+    "email": "tom.bronze@sunsetclinic.example",
+    "phone": "+61 400 100 001",
+    "pointsBalance": 0,
+    "cashBalanceCents": 0,
+    "tier": "Bronze",
+    "visitsCount": 1,
+    "eligibilities": []
+  },
+  {
+    "id": "ava-silver",
+    "merchantSlug": "sunsetclinic",
+    "name": "Ava Silver",
+    "email": "ava.silver@sunsetclinic.example",
+    "phone": "+61 400 100 002",
+    "pointsBalance": 1280,
+    "cashBalanceCents": 9600,
+    "tier": "Silver",
+    "visitsCount": 9,
+    "eligibilities": [
+      {
+        "productClass": "injectables_toxin",
+        "consultedAt": "2025-08-19T10:00:00.000Z",
+        "consultedMethod": "in_person",
+        "consentedAt": "2025-08-19T10:00:00.000Z"
+      },
+      {
+        "productClass": "injectables_filler",
+        "consultedAt": "2025-10-07T14:30:00.000Z",
+        "consultedMethod": "in_person",
+        "consentedAt": "2025-10-07T14:30:00.000Z"
+      },
+      {
+        "productClass": "energy_device",
+        "consultedAt": "2026-01-22T09:15:00.000Z",
+        "consultedMethod": "video",
+        "consentedAt": "2026-01-22T09:15:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "isabella-gold",
+    "merchantSlug": "sunsetclinic",
+    "name": "Isabella Gold",
+    "email": "isabella.gold@sunsetclinic.example",
+    "phone": "+61 400 100 003",
+    "pointsBalance": 4820,
+    "cashBalanceCents": 38600,
+    "tier": "Gold",
+    "visitsCount": 31,
+    "eligibilities": [
+      {
+        "productClass": "injectables_toxin",
+        "consultedAt": "2024-04-11T11:00:00.000Z",
+        "consultedMethod": "in_person",
+        "consentedAt": "2024-04-11T11:00:00.000Z"
+      },
+      {
+        "productClass": "injectables_filler",
+        "consultedAt": "2024-06-18T13:45:00.000Z",
+        "consultedMethod": "in_person",
+        "consentedAt": "2024-06-18T13:45:00.000Z"
+      },
+      {
+        "productClass": "energy_device",
+        "consultedAt": "2024-09-02T15:20:00.000Z",
+        "consultedMethod": "in_person",
+        "consentedAt": "2024-09-02T15:20:00.000Z"
+      },
+      {
+        "productClass": "laser",
+        "consultedAt": "2025-01-27T10:30:00.000Z",
+        "consultedMethod": "in_person",
+        "consentedAt": "2025-01-27T10:30:00.000Z"
+      },
+      {
+        "productClass": "skin_facial",
+        "consultedAt": "2025-05-14T12:00:00.000Z",
+        "consultedMethod": "in_person",
+        "consentedAt": "2025-05-14T12:00:00.000Z"
+      },
+      {
+        "productClass": "skincare_retail",
+        "consultedAt": "2025-09-30T16:10:00.000Z",
+        "consultedMethod": "in_person",
+        "consentedAt": "2025-09-30T16:10:00.000Z"
+      }
+    ]
+  }
+]

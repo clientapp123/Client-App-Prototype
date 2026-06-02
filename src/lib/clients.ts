@@ -7,9 +7,11 @@
 
 import type { Client } from "@/lib/types";
 import pearlClients from "@/data/clients/pearlmedispa.json";
+import sunsetClients from "@/data/clients/sunsetclinic.json";
 
 const clientsByMerchant: Record<string, Client[]> = {
   pearlmedispa: pearlClients as Client[],
+  sunsetclinic: sunsetClients as Client[],
 };
 
 /** Look up a single client by merchant + id. Returns null if not found. */

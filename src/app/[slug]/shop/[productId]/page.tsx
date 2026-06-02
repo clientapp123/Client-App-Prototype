@@ -5,6 +5,7 @@ import { getMerchant } from "@/data/merchants";
 import { TopBar } from "@/components/patient/TopBar";
 import { formatCurrency } from "@/lib/utils";
 import { AddToCartButton } from "@/components/patient/Cart";
+import { SafeImage } from "@/components/patient/SafeImage";
 import { getCurrentClient } from "@/lib/auth";
 import { getPublicProductView, isEligibleForProduct, lowestPriceAud } from "@/lib/catalog";
 import type { CatalogProduct, Merchant } from "@/lib/types";
@@ -120,7 +121,7 @@ function FullCatalogDetail({
   return (
     <>
       <TopBar back={`/${merchant.slug}/shop`} eyebrow={product.brand} title="Treatment" />
-      <div className="flex flex-col gap-6 pb-32">
+      <div className="flex flex-col gap-6 pb-8">
         {/* Hero photo */}
         <div
           className="mx-5 mt-2 rounded-[28px] aspect-[4/5] relative overflow-hidden"
@@ -128,8 +129,7 @@ function FullCatalogDetail({
             background: `linear-gradient(160deg, ${merchant.branding.brandColor}25 0%, ${merchant.branding.brandColor}55 100%)`,
           }}
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <SafeImage
             src={product.image}
             alt={product.name}
             className="absolute inset-0 w-full h-full object-cover"
@@ -268,8 +268,7 @@ function FullCatalogDetail({
                   className="w-[150px] aspect-[3/4] rounded-2xl overflow-hidden shrink-0 relative"
                   style={{ background: "var(--sand)" }}
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <SafeImage
                     src={r.src}
                     alt={r.caption ?? "Client result"}
                     className="absolute inset-0 w-full h-full object-cover"
@@ -316,28 +315,28 @@ function FullCatalogDetail({
             </div>
           </div>
         ) : null}
-      </div>
 
-      {/* Sticky Add to cart + Book bar */}
-      <div className="fixed bottom-[72px] left-1/2 -translate-x-1/2 w-full max-w-[430px] px-5 pb-2 z-20">
-        <div className="rounded-full bg-[var(--surface)]/95 backdrop-blur-xl border border-[var(--border)] p-1.5 grid grid-cols-2 gap-1.5 shadow-[0_12px_30px_-12px_rgba(61,31,46,0.4)]">
-          <Link
-            href={`/${merchant.slug}/booking?service=${product.id}`}
-            className="h-11 rounded-full border border-[var(--border)] bg-[var(--surface)] flex items-center justify-center text-[13.5px] font-semibold tracking-tight active:scale-[0.98] transition"
-          >
-            Book
-          </Link>
-          <AddToCartButton
-            slug={merchant.slug}
-            brandColor={merchant.branding.brandColor}
-            item={{
-              id: product.id,
-              name: product.name,
-              category: product.brand,
-              priceAud: lowest,
-              image: product.image,
-            }}
-          />
+        {/* Sticky Add to cart + Book bar — sticks above the bottom nav */}
+        <div className="sticky bottom-0 z-20 mt-2 bg-[var(--surface)] border-t border-[var(--border)] px-5 pt-3 pb-[max(env(safe-area-inset-bottom),0.75rem)]">
+          <div className="grid grid-cols-2 gap-2.5">
+            <Link
+              href={`/${merchant.slug}/booking?service=${product.id}`}
+              className="h-12 rounded-full border border-[var(--border)] bg-[var(--surface)] flex items-center justify-center text-[13.5px] font-semibold tracking-tight active:scale-[0.98] transition"
+            >
+              Book
+            </Link>
+            <AddToCartButton
+              slug={merchant.slug}
+              brandColor={merchant.branding.brandColor}
+              item={{
+                id: product.id,
+                name: product.name,
+                category: product.brand,
+                priceAud: lowest,
+                image: product.image,
+              }}
+            />
+          </div>
         </div>
       </div>
     </>
