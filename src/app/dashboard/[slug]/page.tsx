@@ -159,6 +159,12 @@ export default async function ClinicDashboard({
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
           <Card className="lg:col-span-2">
             <CardHead title="Daily Processing" chip="Last 7 days" />
+            <div className="flex items-baseline gap-2 mb-4 min-w-0">
+              <span className="font-figures tabular-nums text-[28px] sm:text-[32px] leading-none tracking-tight break-words">
+                A$0
+              </span>
+              <span className="text-[12px] text-[var(--text-muted)] tracking-tight">processed this week</span>
+            </div>
             <BarChartMock brand={brand} />
           </Card>
           <Card>
@@ -182,7 +188,7 @@ export default async function ClinicDashboard({
         <div className="flex items-center justify-between gap-3">
           <h2 className="font-display text-[18px] sm:text-[20px] leading-none tracking-[-0.02em]">Stats</h2>
           <span className="text-[11.5px] font-semibold tracking-tight px-3 h-8 rounded-full bg-[var(--surface)] border border-[var(--border)] inline-flex items-center text-[var(--text-soft)]">
-            This month
+            Last 7 days
           </span>
         </div>
 
@@ -297,19 +303,19 @@ function StatCard({
 }
 
 function BarChartMock({ brand }: { brand: string }) {
-  const bars = [42, 58, 36, 71, 49, 83, 64];
   const days = ["M", "T", "W", "T", "F", "S", "S"];
   return (
-    <div className="flex items-end justify-between gap-2 h-32">
-      {bars.map((h, i) => (
+    <div className="flex items-end justify-between gap-2 h-32 min-w-0">
+      {days.map((d, i) => (
         <div key={i} className="flex-1 flex flex-col items-center gap-2 min-w-0">
           <div className="w-full flex items-end justify-center h-24">
+            {/* Empty state: flat baseline track until live processing data arrives */}
             <div
-              className="w-full max-w-[28px] rounded-t-md"
-              style={{ height: `${h}%`, background: i === 5 ? brand : `${brand}33` }}
+              className="w-full max-w-[28px] h-1.5 rounded-full"
+              style={{ background: `${brand}26` }}
             />
           </div>
-          <span className="text-[10px] text-[var(--text-muted)] font-medium">{days[i]}</span>
+          <span className="text-[10px] text-[var(--text-muted)] font-medium">{d}</span>
         </div>
       ))}
     </div>
