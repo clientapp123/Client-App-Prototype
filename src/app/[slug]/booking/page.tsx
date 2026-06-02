@@ -2,6 +2,9 @@ import { notFound } from "next/navigation";
 import { getMerchant } from "@/data/merchants";
 import { TopBar } from "@/components/patient/TopBar";
 import { BookingEmbed } from "@/components/patient/BookingEmbed";
+import { getCurrentClient } from "@/lib/auth";
+import { flattenCatalogProduct } from "@/lib/catalog";
+import type { Product } from "@/lib/types";
 
 export default async function BookingPage({
   params,
@@ -14,6 +17,17 @@ export default async function BookingPage({
   const { service } = await searchParams;
   const merchant = getMerchant(slug);
   if (!merchant) notFound();
+
+  // TGA gating: the merchant's flat `products` are flattened at load WITHOUT a
+  // viewer, so prescription brands/prices are un-masked. Re-flatten the rich
+  // catalog for THIS viewer so the public tier never receives Schedule-4 brand
+  // names or prices in the booking component's client props. Non-catalog flat
+  // products (legacy merchants) pass through unchanged.
+  const client = await getCurrentClient(slug);
+  const catalog = merchant.catalogProducts ?? [];
+  const gatedProducts: Product[] = catalog.length
+    ? catalog.map((p) => flattenCatalogProduct(p, client))
+    : merchant.products;
 
   return (
     <>
@@ -35,7 +49,7 @@ export default async function BookingPage({
           brandColor={merchant.branding.brandColor}
           merchantName={merchant.name}
           merchantSlug={merchant.slug}
-          products={merchant.products}
+          products={gatedProducts}
           preselectedServiceId={service}
           featuredMembership={merchant.memberships.find((m) => m.highlight) ?? merchant.memberships[0]}
           currency={merchant.business.currency}

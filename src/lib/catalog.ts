@@ -115,8 +115,15 @@ export function flattenCatalogProduct(
   return {
     id: p.id,
     name: gated ? p.publicDisplayName : p.name,
-    category: p.brand,
-    description: p.description,
+    // Gated: never surface the Schedule-4 brand ("Allergan", "Inmode") to the
+    // public tier — fall back to a neutral, consult-only category label.
+    category: gated ? "Consultation required" : p.brand,
+    // Gated: the long clinical description is advertising for the public tier;
+    // use the TGA-safe outcome copy instead.
+    description: gated
+      ? p.publicDescription ??
+        "Book a consultation with our medical team to discuss this treatment."
+      : p.description,
     price: gated ? 0 : lowestPriceAud(p.pricing),
     image: gated ? "" : p.image,
     durationMinutes: p.durationMinutes,
