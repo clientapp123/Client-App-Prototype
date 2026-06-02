@@ -101,11 +101,18 @@ body {
   text-transform: uppercase;
 }
 
+/* Safe-area utilities with a sensible MINIMUM so content never hugs the
+   screen edges in a normal mobile browser tab (where env() insets are 0).
+   On notched devices / installed PWAs the real inset wins via max(). */
 .safe-top {
-  padding-top: env(safe-area-inset-top);
+  padding-top: max(env(safe-area-inset-top), 1rem);
 }
 .safe-bottom {
-  padding-bottom: env(safe-area-inset-bottom);
+  padding-bottom: max(env(safe-area-inset-bottom), 0.75rem);
+}
+.safe-x {
+  padding-left: max(env(safe-area-inset-left), 0px);
+  padding-right: max(env(safe-area-inset-right), 0px);
 }
 
 /* Soft paper-like grain texture overlay — applied to merchant pages */
