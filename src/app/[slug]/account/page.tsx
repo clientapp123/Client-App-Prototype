@@ -99,9 +99,14 @@ export default async function AccountPage({ params }: { params: Promise<{ slug: 
         </section>
 
         <section className="px-5">
-          <button className="w-full h-12 rounded-2xl border border-[var(--border)] bg-[var(--surface)] text-[13px] font-semibold text-[var(--text-muted)] flex items-center justify-center gap-2 tracking-tight">
-            <LogOut className="size-4" strokeWidth={1.8} /> Sign out
-          </button>
+          <form action={`/${merchant.slug}/logout`} method="post">
+            <button
+              type="submit"
+              className="w-full h-12 rounded-2xl border border-[var(--border)] bg-[var(--surface)] text-[13px] font-semibold text-[var(--text-muted)] flex items-center justify-center gap-2 tracking-tight"
+            >
+              <LogOut className="size-4" strokeWidth={1.8} /> Sign out
+            </button>
+          </form>
         </section>
       </div>
     </>
